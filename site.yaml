@@ -4,7 +4,7 @@ tagline: >-
   A shared map of results in quantum position verification and non-local quantum computation:
   what is known, who is writing it up, and what has been checked.
 # GitHub repository as owner/name. Used for "edit" links and for the submission forms.
-repo: OWNER/REPO
+repo: alexmay28/NLQC_QPV
 # Moderators, shown on the About page. Fill in one block per person; leave a field
 # empty ("") to hide it. Email addresses here are public, so use ones you are happy to publish.
 moderators:
