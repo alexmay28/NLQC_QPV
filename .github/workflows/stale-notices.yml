@@ -1,0 +1,28 @@
+# Marks "working on" notices inactive after 90 days without activity. Never closes them;
+# any comment removes the label again.
+name: Mark inactive notices
+on:
+  schedule:
+    - cron: "41 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+jobs:
+  stale:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/stale@v9
+        with:
+          only-labels: working-on
+          days-before-issue-stale: 90
+          days-before-issue-close: -1
+          days-before-pr-stale: -1
+          days-before-pr-close: -1
+          stale-issue-label: inactive
+          remove-stale-when-updated: true
+          stale-issue-message: >
+            This notice has had no update for 90 days, so the site now shows it as inactive.
+            No action needed if you've moved on. If you're still working on this, any comment here
+            renews it.
