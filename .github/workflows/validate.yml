@@ -1,0 +1,24 @@
+# Checks every pull request: data is well-formed and the site builds.
+name: Check pull request
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Validate data
+        run: python site/validate.py
+      - name: Test build
+        run: python site/build.py --out _site
+      - name: Check links (warnings only)
+        continue-on-error: true
+        run: python site/validate.py --check-links
