@@ -1,0 +1,60 @@
+name: Attach an AI output
+description: Unedited AI output for an existing result, or for a new one.
+title: "AI output: "
+labels: ["submission", "submission:ai-output"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Paste the output **unedited**. Corrections and explanations belong in an exposition or a correctness check.
+  - type: input
+    id: result
+    attributes:
+      label: Result ID
+      description: Leave empty if this output is about something not on the site yet; a new draft result will be created.
+      placeholder: R-003
+  - type: input
+    id: new_title
+    attributes:
+      label: Title for a new result
+      description: Only if Result ID is empty.
+  - type: input
+    id: prompter
+    attributes:
+      label: Prompter
+      description: Who asked the question or ran the model (your name, or theirs).
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Model
+      description: Model name and version.
+    validations:
+      required: true
+  - type: input
+    id: date
+    attributes:
+      label: Date of the output
+      placeholder: YYYY-MM-DD
+    validations:
+      required: true
+  - type: input
+    id: summary
+    attributes:
+      label: One-sentence summary
+      description: What the output claims.
+    validations:
+      required: true
+  - type: input
+    id: transcript_url
+    attributes:
+      label: Link to the full transcript
+      description: Optional, e.g. a shared conversation link.
+  - type: textarea
+    id: output
+    attributes:
+      label: The output
+      description: Paste it here as produced. Very long outputs can be a link above instead; then write "see link".
+    validations:
+      required: true
