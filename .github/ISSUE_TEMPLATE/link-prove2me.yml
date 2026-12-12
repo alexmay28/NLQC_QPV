@@ -1,0 +1,30 @@
+name: Link a Prove2Me mission
+description: Link a mission on prove2.me that formalises a result or works on an open question.
+title: "Prove2Me: "
+labels: ["submission", "submission:status"]
+body:
+  - type: input
+    id: result
+    attributes:
+      label: Result ID
+      placeholder: R-007
+    validations:
+      required: true
+  - type: input
+    id: mission
+    attributes:
+      label: Prove2Me mission link
+      description: The mission's page on Prove2Me.
+      placeholder: https://prove2.me/missions/Mission_Name
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Your name
+      description: Optional. As it should appear on the site; if left empty, your GitHub username is used.
+  - type: textarea
+    id: note
+    attributes:
+      label: Note
+      description: Optional. For example, which part of the result the mission covers, or how its statement differs from ours.
