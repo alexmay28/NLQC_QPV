@@ -1,5 +1,5 @@
 name: Record a Lean formalisation
-description: Record that a result's statement or proof has been formalised in Lean.
+description: The exact Lean declaration (e.g. a GitHub link to the line), or the Prove2Me mission or theorem page, so others can check the statement matches.
 title: "Lean: "
 labels: ["submission", "submission:status"]
 body:
