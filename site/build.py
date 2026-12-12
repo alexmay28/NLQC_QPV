@@ -31,6 +31,7 @@ STATUS_LABELS = [
     ("ai_output", "AI", "AI output attached"),
     ("lean_statement", "Lean stmt", "Statement formalised in Lean"),
     ("lean_proof", "Lean proof", "Proof formalised in Lean"),
+    ("prove2me", "P2M", "Prove2Me mission linked"),
     ("has_writing", "Writing", "Has human writing (original paper or exposition)"),
 ]
 
@@ -100,6 +101,12 @@ def updated_at(rid, r, changed):
     return max(times, key=lambda t: t.astimezone(dt.timezone.utc)) if times else None
 
 
+def mission_title(url):
+    """Readable name from a mission URL: .../missions/Weak_Goldbach_Conjecture -> Weak Goldbach Conjecture."""
+    from urllib.parse import unquote
+    return unquote(url.rstrip("/").rsplit("/", 1)[-1]).replace("_", " ")
+
+
 def enrich(data):
     papers, results = data["papers"], data["results"]
     today = dt.date.today()
@@ -120,12 +127,15 @@ def enrich(data):
         r["expositions"] = r.get("expositions") or []
         r["papers"] = r.get("papers") or []
         r["tags"] = r.get("tags") or []
+        r["prove2me"] = [dict(m, title=m.get("title") or mission_title(str(m["url"])))
+                         for m in (r.get("prove2me") or []) if isinstance(m, dict) and m.get("url")]
         r["kind"] = r.get("kind", "result")
         r["outcome"] = (r.get("outcome") or "open") if r["kind"] == "open-question" else None
         flags = {
             "ai_output": bool(r["ai"]),
             "lean_statement": bool(st.get("lean_statement")),
             "lean_proof": bool(st.get("lean_proof")),
+            "prove2me": bool(r["prove2me"]),
             "has_writing": bool(r["papers"] or r["expositions"]),
         }
         r["flags"] = flags
@@ -158,7 +168,7 @@ def search_index(data):
             "flags": r["flags"],
             "notices": len(r["active_notices"]),
             "example": bool(r.get("example")),
-            "text": (r["title"] + " " + (r["outcome"] or "") + " " + " ".join(str(a.get("hexagon") or "") for a in r["ai"]) + " " + " ".join(r["tags"]) + " " + " ".join(tag_words.get(t, "") for t in r["tags"]) + " " + " ".join(r["papers"]) + " " + plain).lower(),
+            "text": (r["title"] + " " + (r["outcome"] or "") + " " + " ".join(str(a.get("hexagon") or "") for a in r["ai"]) + " " + " ".join(r["tags"]) + " " + " ".join(tag_words.get(t, "") for t in r["tags"]) + " " + " ".join(r["papers"]) + " " + " ".join(m["title"] for m in r["prove2me"]) + (" prove2me" if r["prove2me"] else "") + " " + plain).lower(),
         })
     return rows
 

@@ -31,8 +31,10 @@
               <td>{{ s.label }}</td>
               <td>{{ 'Yes' if s.on else 'Not yet' }}</td>
               <td>
-                {% if s.entry %}{{ s.entry.by }}, {{ s.entry.date | date }}{% if s.entry.url %} · <a href="{{ s.entry.url }}">link</a>{% endif %}{% if s.entry.note %}<br><span class="muted">{{ s.entry.note }}</span>{% endif %}
+                {% if s.entry %}{{ s.entry.by }}, {{ s.entry.date | date }}{% if s.entry.url %} · <a href="{{ s.entry.url }}">{{ 'on Prove2Me' if 'prove2.me/' in s.entry.url else 'link' }}</a>{% endif %}{% if s.entry.note %}<br><span class="muted">{{ s.entry.note }}</span>{% endif %}
                 {% elif s.key == 'ai_output' and s.on %}{{ r.ai | length }} attached below
+                {% elif s.key == 'prove2me' and s.on %}{{ r.prove2me | length }} mission{{ 's' if r.prove2me|length != 1 }}, listed below
+                {% elif s.key == 'prove2me' %}<a href="{{ form }}link-prove2me.yml&result={{ r.id }}">Link a mission</a>
                 {% elif s.key == 'has_writing' and s.on %}{{ r.papers | length }} paper{{ 's' if r.papers|length != 1 }}{% if r.expositions %}, {{ r.expositions | length }} exposition{{ 's' if r.expositions|length != 1 }}{% endif %}
                 {% elif not s.on and s.key not in ('ai_output', 'has_writing') %}<a href="{{ form }}status.yml&result={{ r.id }}">Record a formalisation</a>{% endif %}
               </td>
@@ -40,6 +42,24 @@
           {% endfor %}
           </tbody>
         </table>
+      </div>
+    </div>
+  </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap"><div class="split">
+      <h2 class="side">Prove2Me</h2>
+      <div class="body">
+        {% for m in r.prove2me %}
+        <div class="ai">
+          <p class="ai-head"><b>Prove2Me mission</b>{% if m.by %} · linked by {{ m.by }}{% endif %}{% if m.date %} · {{ m.date | date }}{% endif %}</p>
+          <p class="pt"><a href="{{ m.url }}">{{ m.title }}</a></p>
+          {% if m.note %}<p class="small muted">{{ m.note }}</p>{% endif %}
+        </div>
+        {% else %}<p class="muted">No Prove2Me mission linked.</p>{% endfor %}
+        <p class="actions"><a class="btn ghost" href="{{ form }}link-prove2me.yml&result={{ r.id }}">Link a Prove2Me mission</a></p>
+        <p class="small muted"><a href="https://prove2.me/about">Prove2Me</a> splits results into Lean statements that people's AI agents prove. Mission status (open or completed) is shown on Prove2Me itself.</p>
       </div>
     </div>
   </div>

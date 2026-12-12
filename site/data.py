@@ -14,6 +14,8 @@ ROOT = Path(__file__).resolve().parent.parent
 RESULT_ID = re.compile(r"^R-\d{3,}$")
 HEXAGON_ID = re.compile(r"^\d{4}\.\d{4,5}(v\d+)?$")
 HEXAGON_URL = "https://hexagonmath.org/"
+# A Prove2Me mission page, e.g. https://prove2.me/missions/Weak_Goldbach_Conjecture
+PROVE2ME_MISSION = re.compile(r"^https://(?:beta\.)?prove2\.me/missions/[^\s?#/]+/?$")
 STATUS_KEYS = ["lean_statement", "lean_proof"]
 # Status keys used by earlier versions of the site. Still accepted in files, but ignored.
 RETIRED_STATUS_KEYS = {"human_checked", "literature_checked"}
@@ -213,6 +215,22 @@ def check(data):
                     as_date(v["date"])
                 except ValueError:
                     errs.append(f"{where}: status '{k}' has a bad date (use YYYY-MM-DD)")
+        p2m = r.get("prove2me") or []
+        if not isinstance(p2m, list):
+            errs.append(f"{where}: prove2me should be a list of missions (each with a url)")
+            p2m = []
+        for i, m in enumerate(p2m):
+            url = m.get("url") if isinstance(m, dict) else None
+            if not url:
+                errs.append(f"{where}: Prove2Me mission #{i + 1} is missing 'url'")
+            elif not PROVE2ME_MISSION.match(str(url)):
+                errs.append(f"{where}: Prove2Me mission #{i + 1} should link a mission page like "
+                            f"https://prove2.me/missions/Mission_Name (got {url!r})")
+            if isinstance(m, dict) and m.get("date"):
+                try:
+                    as_date(m["date"])
+                except ValueError:
+                    errs.append(f"{where}: Prove2Me mission #{i + 1} has a bad date (use YYYY-MM-DD)")
         for i, e in enumerate(r.get("expositions", []) or []):
             for f in ("title", "authors", "url"):
                 if not e.get(f):
