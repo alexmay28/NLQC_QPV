@@ -56,13 +56,13 @@
             <p><b>{{ n.activity }}</b>, by <a href="https://github.com/{{ n.author }}">{{ n.author }}</a>
               <span class="muted">· since {{ n.created | date }}{% if n.updated and n.updated != n.created %}, updated {{ n.updated | date }}{% endif %}{% if n.inactive %} · inactive (no update for 90 days){% endif %}</span></p>
             {% if n.details %}<p>{{ n.details }}</p>{% endif %}
-            <p><a href="{{ n.url }}">Discussion #{{ n.number }}</a></p>
+            <p class="small"><a href="{{ gh }}/issues?q=is%3Aissue%20is%3Aopen%20label%3Aworking-on%20author%3A%40me" title="Opens your own notices on GitHub, where you can edit or close them">Manage status</a></p>
           </li>
           {% endfor %}
         </ul>
         {% else %}<p class="muted">Nobody has said they are working on this yet.</p>{% endif %}
         <p class="actions"><a class="btn" href="{{ form }}working-on.yml&result={{ r.id }}">I'm working on this</a></p>
-        <p class="small muted">Saying you are working on something is a courtesy, not a claim. Before starting on something another person has flagged, message them in their notice's discussion.</p>
+        <p class="small muted">Saying you are working on something is a courtesy, not a claim. Before starting on something another person has flagged, contact them directly (their name links to their GitHub profile). If this is your notice, “Manage status” lets you update it, or close it to withdraw it.</p>
       </div>
     </div>
   </div>

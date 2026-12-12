@@ -6,14 +6,14 @@ doing so effort isn't duplicated. Anyone may still work on any result.
 **Being first is not rewarded here.** Dates on the site are a record, not a priority ranking.
 That includes the dates on AI outputs: many people may get the same output from the same question.
 
-**Talk first.** Before starting on something someone else has flagged, message them in their
-notice's discussion. Usually you'll want to join forces or split the work.
+**Talk first.** Before starting on something someone else has flagged, contact them
+directly. Usually you'll want to join forces or split the work.
 
 **If efforts overlap anyway, coordinate or credit each other.** Merge, coordinate submission, or cite
 each other's work. The site's dated notices are evidence of independent work if that is ever needed.
 
 **Notices expire quietly.** A notice with no update for three months is shown as inactive. Nobody has
-to chase anyone; any comment renews it.
+to chase anyone; editing the notice renews it, and closing it withdraws it.
 
 **Some overlap is welcome.** Several expositions of the same result, from different angles, all have
 value. The duplication worth avoiding is two people racing to write the same paper.

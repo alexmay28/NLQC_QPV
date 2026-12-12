@@ -31,7 +31,7 @@ Workflows:
   comments with its link. Editing the issue updates the pull request.
 - **validate.yml** checks every pull request: well-formed data, the site builds, and (as warnings) links.
 - **stale-notices.yml** labels notices `inactive` after 90 days without activity. It never closes them;
-  any comment renews a notice.
+  editing a notice renews it; closing it withdraws it.
 
 ## Setting it up (about 15 minutes)
 
