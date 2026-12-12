@@ -1,0 +1,18 @@
+# Site settings. Change these when you create the GitHub repository.
+title: QPV & NLQC results
+tagline: >-
+  A shared map of results in quantum position verification and non-local quantum computation:
+  what is known, who is writing it up, and what has been checked.
+# GitHub repository as owner/name. Used for "edit" links and for the submission forms.
+repo: OWNER/REPO
+# Moderators, shown on the About page. Fill in one block per person; leave a field
+# empty ("") to hide it. Email addresses here are public, so use ones you are happy to publish.
+moderators:
+  - name: "Alex May"    # full name
+    affiliation: "Perimeter Institute for Theoretical Physics"   # optional
+    email: "alexmay28@gmail.com"   # optional
+    github: ""          # optional, GitHub username without @
+    url: ""             # optional, personal web page
+  # Copy the block above for each further moderator.
+# Optional extra line under the moderator list, e.g. a shared mailing address.
+contact_note: "For anything about a specific entry, you can also open an issue on GitHub."

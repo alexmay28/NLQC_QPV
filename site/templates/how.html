@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}How it works · {{ site.title }}{% endblock %}
+{% block main %}
+{% set f = gh ~ '/issues/new?template=' %}
+<section class="hero slim">
+  <div class="wrap">
+    <h1>How it works</h1>
+    <p class="lede">Each entry is a <b>result</b> or an <b>open question</b>. Human writing (original papers and expositions), unedited AI outputs and Lean formalisations attach to it, and anyone can say what they are working on.</p>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap"><div class="split">
+    <h2 class="side">Norms</h2>
+    <div class="body prose">
+      <p>Posting “I'm working on this” is a courtesy, not a claim. Being first is not something this community rewards: dates on the site are a record, not a priority ranking.</p>
+      <p>Before starting on something someone else has flagged, message them in their notice's discussion; usually you will want to join forces or split the work. If efforts do end up overlapping, the expectation is to coordinate or credit each other.</p>
+      <p>Notices older than three months without an update are treated as inactive. Any comment renews them.</p>
+      <p>Several expositions of the same result are welcome. The duplication worth avoiding is two people racing to produce the same paper.</p>
+    </div>
+  </div>
+</div>
+  </section>
+<section class="band">
+  <div class="wrap"><div class="split">
+    <h2 class="side">Status marks</h2>
+    <div class="body">
+      <dl class="defs">
+        {% for k, s, l in status_labels %}<div><dt>{{ s }}</dt><dd>{{ l }}.{% if k == 'human_checked' %} Always shows who checked and when.{% endif %}{% if k == 'has_writing' %} Use the “Needs an exposition” filter on the results page to find results with neither.{% endif %}</dd></div>{% endfor %}
+      </dl>
+      <p class="small muted">Moderators merge submissions after checking they are in scope, not already known in the literature, and described accurately. Moderators do not certify that the mathematics is correct: that is what the named “Checked” mark is for.</p>
+    </div>
+  </div>
+</div>
+  </section>
+<section class="band">
+  <div class="wrap"><div class="split">
+    <h2 class="side">Contribute</h2>
+    <div class="body">
+      <p>Everything goes through GitHub forms. No git knowledge is needed: a form becomes a pull request automatically, and a moderator merges it.</p>
+      <ul class="forms">
+        <li><a href="{{ f }}working-on.yml">I'm working on something</a><span>Tell others what you are doing on a result.</span></li>
+        <li><a href="{{ f }}add-result.yml">Add a result or open question</a><span>Title, statement, related papers.</span></li>
+        <li><a href="{{ f }}add-ai-output.yml">Attach an AI output</a><span>Unedited output, prompter, model, date.</span></li>
+        <li><a href="{{ f }}add-exposition.yml">Add an exposition</a><span>A link to human writing that covers a result.</span></li>
+        <li><a href="{{ f }}add-paper.yml">Add a paper</a><span>arXiv ID or DOI; details are filled in automatically.</span></li>
+        <li><a href="{{ f }}status.yml">Record a check</a><span>Correctness or Lean, with your name.</span></li>
+      </ul>
+      <p class="small muted">People comfortable with git can also edit files directly and open a pull request. Questions: ask the <a href="about.html#moderators">moderators</a>.</p>
+    </div>
+  </div>
+</div>
+  </section>
+{% endblock %}

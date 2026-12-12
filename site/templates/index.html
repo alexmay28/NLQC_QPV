@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% from "macros.html" import row %}
+{% block main %}
+<section class="hero">
+  <div class="wrap">
+    <h1>{{ site.title }}</h1>
+    <p class="lede">{{ site.tagline | trim }} Add a new result or open question with the <a href="{{ gh }}/issues/new?template=add-result.yml">Add a result</a> form.</p>
+  </div>
+</section>
+
+<section class="finder">
+  <div class="wrap">
+    <div class="tools">
+      <label class="search"><span class="sr">Search results</span>
+        <input id="q" type="search" placeholder="Search results, tags, papers…" autocomplete="off">
+      </label>
+      <label class="sel"><span class="sr">Tag</span>
+        <select id="tag">
+          <option value="">All topics</option>
+          {% for k, v in tags.items() %}<option value="{{ k }}">{{ v }}</option>{% endfor %}
+        </select>
+      </label>
+    </div>
+    <div class="chips scroll" role="group" aria-label="Show only">
+      <button type="button" class="chip" data-f="kind:open-question" aria-pressed="false">Open questions</button>
+      <button type="button" class="chip" data-f="notices" aria-pressed="false">Someone working on it</button>
+      <button type="button" class="chip" data-f="!has_writing" aria-pressed="false">Needs an exposition</button>
+      <button type="button" class="chip" data-f="ai_output" aria-pressed="false">Has AI output</button>
+      <button type="button" class="chip" data-f="!human_checked" aria-pressed="false">Not yet checked</button>
+      <button type="button" class="chip" data-f="lean_statement" aria-pressed="false">In Lean</button>
+    </div>
+    <p class="count" id="count" aria-live="polite">{{ results | length }} entries</p>
+    <ol class="rows" id="rows">
+      {% for r in results %}{{ row(r, root) }}{% endfor %}
+    </ol>
+    <p class="empty" id="empty" hidden>Nothing matches. Clear the search or the filters above.</p>
+    <p class="legend">Status marks: <b>AI</b> AI output attached · <b>Checked</b> checked for correctness by a named person · <b>Lean stmt / proof</b> formalised in Lean · <b>Writing</b> covered by an original paper or an exposition.</p>
+  </div>
+</section>
+<script type="application/json" id="index-data">{{ index_json }}</script>
+{% endblock %}

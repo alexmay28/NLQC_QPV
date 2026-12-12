@@ -1,0 +1,26 @@
+# Tags used on results and papers. Key = slug used in files; value = label shown on the site.
+# The first group comes from the categories of the Awesome Position-Based Quantum Cryptography list.
+classical-impossibility: Classical impossibility
+first-protocols: First protocols
+bb84-qpv: BB84 QPV and generalisations
+f-route: f-routing
+f-measure: f-measure (f-BB84)
+concrete-function-bounds: Bounds for concrete functions
+bell-qpv: Bell QPV
+other-protocols: Other protocols
+classical-communication-protocols: Protocols without quantum communication
+universal-attacks: Universal attacks
+attacks-on-unitary-classes: Attacks on classes of unitaries
+beyond-universal-attacks: Ways around the universal attacks
+exponential-lower-bound-conjecture: Conjectured exponential lower bound
+qpa: Position-based authentication
+nlqc: Non-local quantum computation
+holography: Holography
+practicality: Towards practicality
+parallel-repetition: Parallel repetition
+higher-dimensions: Beyond one dimension
+additional-features: Additional features
+applications: Applications
+experiments: Experiments
+loss-tolerance: Loss tolerance
+random-oracle-model: Random oracle model

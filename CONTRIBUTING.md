@@ -1,0 +1,56 @@
+# Contributing
+
+The easiest way to contribute is through the forms under **Issues → New issue**. Each form becomes a
+pull request automatically, and a moderator merges it. You need a free GitHub account. If you don't
+have one, email a moderator (listed on the site's About page) and they will submit for you.
+
+| I want to… | Form |
+|---|---|
+| Tell people I'm working on a result | **I'm working on this** |
+| Add a result or an open question | **Add a result or open question** |
+| Attach an AI output (to an existing or a new result) | **Attach an AI output** |
+| Link human writing that covers a result | **Add an exposition** |
+| Add a paper to the bibliography | **Add a paper** |
+| Record that I checked a result, or formalised it in Lean | **Record a check** |
+
+Every result page also has buttons that open these forms with the result's ID filled in.
+
+Please read the [norms](NORMS.md) before posting a notice.
+
+## Editing files directly
+
+Small fixes (a typo, a better statement, a missing link) can be made with GitHub's web editor: open
+the file and click the pencil icon. That creates a pull request for you.
+
+### A result file (`results/R-001.md`)
+
+```markdown
+---
+id: R-001
+title: "One line stating the result"
+kind: result            # or open-question
+tags: [f-route, nlqc]   # keys from tags.yaml
+papers: [bluhm2022]     # keys from papers.yaml: the papers that establish it
+added: 2026-12-11
+status:
+  human_checked: {by: "Name", date: 2026-12-11, note: "optional"}
+  lean_statement: {by: "Name", date: 2026-12-11, url: "link to the Lean declaration"}
+  lean_proof: null
+expositions:
+  - {title: "Lecture notes", authors: "A. Person", url: "https://…", date: 2026-12-01}
+---
+The statement in Markdown. Maths like $\Omega(n)$ works. Cite papers as [@bluhm2022] and link
+other results as [R-002](R-002).
+```
+
+### An AI output (`ai-outputs/R-001/2026-12-01-your-name.md`)
+
+See `ai-outputs/_TEMPLATE.md`. Paste the output unedited; corrections belong in an exposition or a check.
+
+### A paper (`papers.yaml`)
+
+Keys are first-author surname plus year (`bluhm2022`, then `bluhm2022b`…). Don't rename a key once
+results use it.
+
+Before opening a pull request, you can run `python site/validate.py` to catch mistakes. The same
+check runs automatically on every pull request.

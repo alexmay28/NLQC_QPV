@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{{ site.title }}{% endblock %}</title>
+<meta name="claude:search" content="A community website for quantum position verification and non-local quantum computation research. Visitors search and filter results, see which have AI outputs, human checks, Lean formalisations and expositions, and see who is working on what. Clean black-and-white academic index with red accents, like a timetable of results.">
+<meta name="description" content="{{ site.tagline | trim }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+<link rel="stylesheet" href="{{ root }}static/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="{{ root }}static/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="{{ root }}index.html">{{ site.title }}</a>
+    <nav class="scroll" aria-label="Main">
+      <a href="{{ root }}index.html" {% if page_id == 'results' %}aria-current="page"{% endif %}>Results</a>
+      <a href="{{ root }}papers.html" {% if page_id == 'papers' %}aria-current="page"{% endif %}>Papers</a>
+      <a href="{{ root }}how-it-works.html" {% if page_id == 'how' %}aria-current="page"{% endif %}>How it works</a>
+      <a href="{{ root }}about.html" {% if page_id == 'about' %}aria-current="page"{% endif %}>About</a>
+    </nav>
+  </div>
+</header>
+{% if demo %}<div class="demo-note"><div class="wrap">Prototype preview. Pages marked “example” and all “working on” notices are sample data; result pages marked “draft” were drafted from the awesome-list summaries and still need a human check.</div></div>{% endif %}
+<main>
+{% block main %}{% endblock %}
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p>Built {{ built | date }} from <a href="{{ gh }}">{{ repo }}</a> on GitHub. Bibliography imported from the
+      <a href="https://github.com/rellaner/awesome-position-based-quantum-cryptography">Awesome Position-Based Quantum Cryptography</a> list (CC0). <a href="{{ root }}about.html">About and contact</a>.</p>
+  </div>
+</footer>
+<script defer src="{{ root }}static/vendor/katex/katex.min.js"></script>
+<script defer src="{{ root }}static/vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="{{ root }}static/app.js"></script>
+</body>
+</html>

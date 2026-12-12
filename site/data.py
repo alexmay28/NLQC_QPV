@@ -1,0 +1,172 @@
+"""Load and check the repository's data: results, papers, tags, AI outputs, notices.
+
+Used by build.py (to make the site), validate.py (to check pull requests) and
+scripts/form_to_file.py (to turn issue forms into files).
+"""
+import datetime as dt
+import json
+import re
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parent.parent
+RESULT_ID = re.compile(r"^R-\d{3,}$")
+STATUS_KEYS = ["human_checked", "lean_statement", "lean_proof"]
+KINDS = {"result", "open-question"}
+
+
+class DataError(Exception):
+    pass
+
+
+def split_front_matter(text, path):
+    m = re.match(r"^---[ \t]*\n(.*?)\n---[ \t]*(?:\n(.*))?$", text, re.S)
+    if not m:
+        raise DataError(f"{path}: file must start with a metadata block between two '---' lines")
+    try:
+        meta = yaml.safe_load(m.group(1)) or {}
+    except yaml.YAMLError as e:
+        raise DataError(f"{path}: metadata block is not valid YAML ({e})")
+    return meta, (m.group(2) or "").strip()
+
+
+def dump_front_matter(meta, body):
+    head = yaml.safe_dump(meta, sort_keys=False, allow_unicode=True, width=100)
+    return f"---\n{head}---\n{body.rstrip()}\n"
+
+
+def as_date(v):
+    if v in (None, ""):
+        return None
+    if isinstance(v, dt.date):
+        return v
+    return dt.date.fromisoformat(str(v))
+
+
+def load_yaml(path):
+    with open(path, encoding="utf-8") as f:
+        return yaml.safe_load(f) or {}
+
+
+def load_results(dirs):
+    results = {}
+    for d in dirs:
+        for p in sorted(Path(d).glob("R-*.md")):
+            meta, body = split_front_matter(p.read_text(encoding="utf-8"), p)
+            meta["_path"] = p
+            meta["_body"] = body
+            rid = meta.get("id")
+            if rid in results:
+                raise DataError(f"{p}: duplicate result id {rid}")
+            results[rid] = meta
+    return results
+
+
+def load_ai_outputs(dirs):
+    outs = []
+    for d in dirs:
+        for p in sorted(Path(d).glob("R-*/*.md")):
+            meta, body = split_front_matter(p.read_text(encoding="utf-8"), p)
+            meta["_path"] = p
+            meta["_body"] = body
+            meta.setdefault("result", p.parent.name)
+            outs.append(meta)
+    return outs
+
+
+def load_notices(path):
+    if not path or not Path(path).exists():
+        return []
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def load_all(include_examples=False, notices_path=None):
+    rdirs = [ROOT / "results"] + ([ROOT / "examples" / "results"] if include_examples else [])
+    adirs = [ROOT / "ai-outputs"] + ([ROOT / "examples" / "ai-outputs"] if include_examples else [])
+    data = {
+        "site": load_yaml(ROOT / "site.yaml"),
+        "tags": load_yaml(ROOT / "tags.yaml"),
+        "papers": load_yaml(ROOT / "papers.yaml"),
+        "results": load_results(rdirs),
+        "ai_outputs": load_ai_outputs(adirs),
+        "notices": load_notices(notices_path),
+    }
+    return data
+
+
+def check(data):
+    """Return a list of human-readable problems (empty list = all good)."""
+    errs = []
+    tags, papers, results = data["tags"], data["papers"], data["results"]
+    for key, p in papers.items():
+        where = f"papers.yaml: {key}"
+        if not re.fullmatch(r"[a-z0-9-]+", str(key)):
+            errs.append(f"{where}: key should be lowercase letters, digits and hyphens")
+        for f in ("title", "authors", "year", "url"):
+            if not p.get(f):
+                errs.append(f"{where}: missing '{f}'")
+        if p.get("url") and not str(p["url"]).startswith(("http://", "https://")):
+            errs.append(f"{where}: url should start with https://")
+        for t in p.get("tags", []):
+            if t not in tags:
+                errs.append(f"{where}: unknown tag '{t}' (add it to tags.yaml)")
+    for rid, r in results.items():
+        where = str(Path(r["_path"]).relative_to(ROOT))
+        if not rid or not RESULT_ID.match(str(rid)):
+            errs.append(f"{where}: id must look like R-001")
+        elif Path(r["_path"]).stem != rid:
+            errs.append(f"{where}: file name must match id {rid}")
+        if not r.get("title"):
+            errs.append(f"{where}: missing title")
+        if r.get("kind", "result") not in KINDS:
+            errs.append(f"{where}: kind must be one of {sorted(KINDS)}")
+        if not r["_body"]:
+            errs.append(f"{where}: the statement (text below the metadata) is empty")
+        for t in r.get("tags", []) or []:
+            if t not in tags:
+                errs.append(f"{where}: unknown tag '{t}' (add it to tags.yaml)")
+        for k in r.get("papers", []) or []:
+            if k not in papers:
+                errs.append(f"{where}: unknown paper key '{k}' (add it to papers.yaml)")
+        for k in re.findall(r"\[@([a-z0-9-]+)\]", r["_body"]):
+            if k not in papers:
+                errs.append(f"{where}: citation [@{k}] is not in papers.yaml")
+        for k in re.findall(r"\]\((R-\d{3,})\)", r["_body"]):
+            if k not in results:
+                errs.append(f"{where}: link to unknown result {k}")
+        st = r.get("status") or {}
+        for k in st:
+            if k not in STATUS_KEYS:
+                errs.append(f"{where}: unknown status '{k}' (allowed: {', '.join(STATUS_KEYS)})")
+        for k in STATUS_KEYS:
+            v = st.get(k)
+            if v is None:
+                continue
+            if not isinstance(v, dict) or not v.get("by") or not v.get("date"):
+                errs.append(f"{where}: status '{k}' needs 'by' (who) and 'date'")
+            else:
+                try:
+                    as_date(v["date"])
+                except ValueError:
+                    errs.append(f"{where}: status '{k}' has a bad date (use YYYY-MM-DD)")
+        for i, e in enumerate(r.get("expositions", []) or []):
+            for f in ("title", "authors", "url"):
+                if not e.get(f):
+                    errs.append(f"{where}: exposition #{i + 1} is missing '{f}'")
+    for a in data["ai_outputs"]:
+        where = str(Path(a["_path"]).relative_to(ROOT))
+        if a.get("result") not in results:
+            errs.append(f"{where}: belongs to unknown result '{a.get('result')}'")
+        for f in ("prompter", "model", "date"):
+            if not a.get(f):
+                errs.append(f"{where}: missing '{f}'")
+        if not a["_body"] and not a.get("transcript_url"):
+            errs.append(f"{where}: needs either the output text or a transcript_url")
+    return errs
+
+
+def next_result_id(results):
+    nums = [int(r[2:]) for r in results if r and RESULT_ID.match(r) and int(r[2:]) < 900]
+    return f"R-{(max(nums) + 1 if nums else 1):03d}"

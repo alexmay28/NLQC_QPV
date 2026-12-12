@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}About · {{ site.title }}{% endblock %}
+{% block main %}
+{% set mods = (site.moderators or []) | selectattr('name') | list %}
+<section class="hero slim">
+  <div class="wrap">
+    <h1>About</h1>
+    <p class="lede">{{ site.tagline | trim }}</p>
+  </div>
+</section>
+<section class="band" id="moderators">
+  <div class="wrap"><div class="split">
+    <h2 class="side">Moderators</h2>
+    <div class="body">
+      {% if mods %}
+      <ul class="people">
+        {% for m in mods %}
+        <li>
+          <p class="pname">{% if m.url %}<a href="{{ m.url }}">{{ m.name }}</a>{% else %}{{ m.name }}{% endif %}</p>
+          {% if m.affiliation %}<p class="muted">{{ m.affiliation }}</p>{% endif %}
+          <p class="small">
+            {% if m.email %}<a href="mailto:{{ m.email }}">{{ m.email }}</a>{% endif %}
+            {% if m.email and m.github %} · {% endif %}
+            {% if m.github %}<a href="https://github.com/{{ m.github }}">GitHub: {{ m.github }}</a>{% endif %}
+          </p>
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p class="note">No moderators listed yet. Add names and contact details under <code>moderators</code> in <code>site.yaml</code>.</p>
+      {% endif %}
+      <p class="small muted">Moderators review and merge submissions, check new entries against the literature, and keep the topic list tidy. {{ site.contact_note or '' }}</p>
+    </div>
+  </div></div>
+</section>
+<section class="band" id="acknowledgements">
+  <div class="wrap"><div class="split">
+    <h2 class="side">Acknowledgements</h2>
+    <div class="body prose">
+      <p>This site grew out of the <a href="https://github.com/rellaner/awesome-position-based-quantum-cryptography">Awesome Position-Based Quantum Cryptography</a> list on GitHub. Its bibliography, the one-line summaries of each paper and the topic categories all started there. We are grateful to the list's maintainer and everyone who contributed to it. The list is released under CC0, and it remains a good place to get an overview of the field.</p>
+      <p>Maths on this site is rendered with <a href="https://katex.org">KaTeX</a>. The site is built from a public <a href="{{ gh }}">GitHub repository</a>, where every change and its author are recorded.</p>
+    </div>
+  </div></div>
+</section>
+{% endblock %}
