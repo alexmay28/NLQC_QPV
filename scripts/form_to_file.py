@@ -221,7 +221,7 @@ def handle_result(f, issue, data, notes):
     meta = {
         "id": rid, "title": title, "kind": kind, "tags": tags, "papers": keys,
         "added": issue["date"], "added_by": issue["user"], "source": f.get("Where does this result come from?", ""),
-        "submitted_in": issue["url"], "draft": True,
+        "submitted_in": issue["url"],
         "status": {k: None for k in D.STATUS_KEYS}, "expositions": [],
     }
     write_result(result_path(rid), meta, statement)
@@ -242,11 +242,11 @@ def handle_ai(f, issue, data, notes):
         meta = {
             "id": rid, "title": title, "kind": "result", "tags": [], "papers": [],
             "added": issue["date"], "added_by": issue["user"], "source": "AI output",
-            "submitted_in": issue["url"], "draft": True,
+            "submitted_in": issue["url"],
             "status": {k: None for k in D.STATUS_KEYS}, "expositions": [],
         }
         write_result(result_path(rid), meta, summary + "\n\n*Statement to be written by a person; see the AI output below.*")
-        created = f" Creates new draft result **{rid}**: {title}."
+        created = f" Creates new result **{rid}**: {title}."
     date = D.as_date(need(f, "Date of the output").strip())
     prompter = need(f, "Prompter")
     out_dir = ROOT / "ai-outputs" / rid
