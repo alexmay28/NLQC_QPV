@@ -1,0 +1,37 @@
+name: Add an exposition
+description: Human writing that covers one or more results (paper, notes, blog post, talk).
+title: "Exposition: "
+labels: ["submission", "submission:exposition"]
+body:
+  - type: input
+    id: result
+    attributes:
+      label: Result ID(s)
+      description: The result or results it covers, separated by commas.
+      placeholder: R-005, R-006
+    validations:
+      required: true
+  - type: input
+    id: title
+    attributes:
+      label: Title
+    validations:
+      required: true
+  - type: input
+    id: authors
+    attributes:
+      label: Authors
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Link
+      description: arXiv, PDF, web page.
+    validations:
+      required: true
+  - type: input
+    id: date
+    attributes:
+      label: Date
+      placeholder: YYYY-MM-DD (optional)
