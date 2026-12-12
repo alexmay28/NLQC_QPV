@@ -55,6 +55,48 @@ def load_yaml(path):
         return yaml.safe_load(f) or {}
 
 
+def tag_name(s):
+    """Normalise a topic name for matching: ignore capitals, $ signs, and whether words are
+    joined by spaces, hyphens, underscores or slashes ("f-routing" = "f routing" = "$f$-Routing")."""
+    s = str(s).lower().replace("$", "")
+    return re.sub(r"[\s\-_/]+", " ", s).strip()
+
+
+def load_tags(path):
+    """Read tags.yaml. Each entry is either `key: Label` or
+    `key: {label: Label, aliases: [other name, ...]}`.
+    Returns (labels, aliases, clashes): labels maps key -> label; aliases maps every
+    normalised key, label and alias -> key, so that "CDS", "cds" and
+    "conditional disclosure of secrets" can all mean the same topic; clashes lists
+    names given to two different topics."""
+    raw = load_yaml(path)
+    labels, aliases, clashes = {}, {}, []
+    for key, v in raw.items():
+        key = str(key)
+        if isinstance(v, dict):
+            label = str(v.get("label") or key)
+            names = [str(a) for a in (v.get("aliases") or [])]
+        else:
+            label, names = str(v), []
+        labels[key] = label
+        for name in [key, label, *names]:
+            n = tag_name(name)
+            if n in aliases and aliases[n] != key:
+                clashes.append(f"tags.yaml: “{name}” is a name of both '{aliases[n]}' and '{key}'")
+            aliases.setdefault(n, key)
+    return labels, aliases, clashes
+
+
+def canonical_tags(values, aliases):
+    """Map each tag to its key (case and aliases ignored); unknown tags are kept as typed."""
+    out = []
+    for t in values or []:
+        k = aliases.get(tag_name(t), t)
+        if k not in out:
+            out.append(k)
+    return out
+
+
 def load_results(dirs):
     results = {}
     for d in dirs:
@@ -91,20 +133,29 @@ def load_notices(path):
 def load_all(include_examples=False, notices_path=None):
     rdirs = [ROOT / "results"] + ([ROOT / "examples" / "results"] if include_examples else [])
     adirs = [ROOT / "ai-outputs"] + ([ROOT / "examples" / "ai-outputs"] if include_examples else [])
+    tag_labels, tag_aliases, tag_clashes = load_tags(ROOT / "tags.yaml")
     data = {
         "site": load_yaml(ROOT / "site.yaml"),
-        "tags": load_yaml(ROOT / "tags.yaml"),
+        "tags": tag_labels,
+        "tag_aliases": tag_aliases,
+        "tag_clashes": tag_clashes,
         "papers": load_yaml(ROOT / "papers.yaml"),
         "results": load_results(rdirs),
         "ai_outputs": load_ai_outputs(adirs),
         "notices": load_notices(notices_path),
     }
+    for r in data["results"].values():
+        if r.get("tags"):
+            r["tags"] = canonical_tags(r["tags"], tag_aliases)
+    for p in data["papers"].values():
+        if p.get("tags"):
+            p["tags"] = canonical_tags(p["tags"], tag_aliases)
     return data
 
 
 def check(data):
     """Return a list of human-readable problems (empty list = all good)."""
-    errs = []
+    errs = list(data.get("tag_clashes") or [])
     tags, papers, results = data["tags"], data["papers"], data["results"]
     for key, p in papers.items():
         where = f"papers.yaml: {key}"

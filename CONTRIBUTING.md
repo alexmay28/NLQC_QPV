@@ -32,7 +32,7 @@ kind: result            # or open-question
 # For an open question that has been settled (leave out while it is open):
 # outcome: disproven      # or proven
 # outcome_note: "Counterexample in [@somepaper2027]; see also [R-012](R-012)."
-tags: [f-route, nlqc]   # keys from tags.yaml
+tags: [f-route, nlqc]   # topics from tags.yaml: key, label or alias; capitals don't matter
 papers: [bluhm2022]     # keys from papers.yaml: the papers that establish it
 added: 2026-12-11
 status:

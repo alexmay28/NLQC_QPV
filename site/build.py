@@ -109,6 +109,10 @@ def enrich(data):
 
 
 def search_index(data):
+    # Searching for a topic's label or any alias finds results with that topic
+    tag_words = {}
+    for name, key in data["tag_aliases"].items():
+        tag_words[key] = (tag_words.get(key, "") + " " + name).strip()
     rows = []
     for rid, r in sorted(data["results"].items()):
         plain = re.sub(r"<[^>]+>|\$", " ", r["_body"])
@@ -121,7 +125,7 @@ def search_index(data):
             "flags": r["flags"],
             "notices": len(r["active_notices"]),
             "example": bool(r.get("example")),
-            "text": (r["title"] + " " + (r["outcome"] or "") + " " + " ".join(str(a.get("hexagon") or "") for a in r["ai"]) + " " + " ".join(r["tags"]) + " " + " ".join(r["papers"]) + " " + plain).lower(),
+            "text": (r["title"] + " " + (r["outcome"] or "") + " " + " ".join(str(a.get("hexagon") or "") for a in r["ai"]) + " " + " ".join(r["tags"]) + " " + " ".join(tag_words.get(t, "") for t in r["tags"]) + " " + " ".join(r["papers"]) + " " + plain).lower(),
         })
     return rows
 

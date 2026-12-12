@@ -1,28 +1,87 @@
-# Tags used on results and papers. Key = slug used in files; value = label shown on the site.
+# Topics used on results and papers.
+#   key: Label                      the key is what files use; the label is what the site shows
+#   key:
+#     label: Label
+#     aliases: [other name, ...]    other names that mean the same topic
+# Matching ignores capitals, $ signs, and whether words are joined by spaces, hyphens,
+# underscores or slashes, so "f-routing", "f routing" and "$f$-Routing" are all the same.
+# A name may belong to only one topic; the site's check reports any clash.
 # The first group comes from the categories of the Awesome Position-Based Quantum Cryptography list.
-classical-impossibility: Classical impossibility
-first-protocols: First protocols
-bb84-qpv: BB84 QPV and generalisations
-f-route: f-routing
-f-measure: f-measure (f-BB84)
-concrete-function-bounds: Bounds for concrete functions
-bell-qpv: Bell QPV
-other-protocols: Other protocols
-classical-communication-protocols: Protocols without quantum communication
-universal-attacks: Universal attacks
-attacks-on-unitary-classes: Attacks on classes of unitaries
-beyond-universal-attacks: Ways around the universal attacks
-exponential-lower-bound-conjecture: Conjectured exponential lower bound
-qpa: Position-based authentication
-nlqc: Non-local quantum computation
-holography: Holography
-practicality: Towards practicality
-parallel-repetition: Parallel repetition
-higher-dimensions: Beyond one dimension
-additional-features: Additional features
-applications: Applications
-experiments: Experiments
-loss-tolerance: Loss tolerance
-random-oracle-model: Random oracle model
-cds: CDS
-psm: PSM
+classical-impossibility:
+  label: Classical impossibility
+  aliases: [classical no-go, classical impossibility result, impossibility of classical position verification]
+first-protocols:
+  label: First protocols
+  aliases: [early protocols, first QPV protocols, quantum tagging, tagging]
+bb84-qpv:
+  label: BB84 QPV and generalisations
+  aliases: [BB84, BB84 QPV, QPV BB84, BB84 protocol, BB84 position verification, QPV_BB84]
+f-route:
+  label: f-routing
+  aliases: [f-route, routing, QPV routing, QPV_f-route, function routing]
+f-measure:
+  label: f-measure (f-BB84)
+  aliases: [f-measure, f measurement, f-BB84, QPV f-BB84, function BB84]
+concrete-function-bounds:
+  label: Bounds for concrete functions
+  aliases: [concrete functions, concrete function bounds, explicit functions, specific functions, inner product]
+bell-qpv:
+  label: Bell QPV
+  aliases: [Bell, QPV Bell, Bell state QPV, Bell basis QPV, Bell measurement QPV]
+other-protocols:
+  label: Other protocols
+  aliases: [other QPV protocols]
+classical-communication-protocols:
+  label: Protocols without quantum communication
+  aliases: [classical communication, classical inputs and outputs, classical verifier, classically verifiable position verification, no quantum communication]
+universal-attacks:
+  label: Universal attacks
+  aliases: [universal attack, general attacks, general attack, generic attack, port-based teleportation, PBT, Vaidman scheme]
+attacks-on-unitary-classes:
+  label: Attacks on classes of unitaries
+  aliases: [attacks on unitaries, Clifford hierarchy, T-depth, T-count, efficient attacks]
+beyond-universal-attacks:
+  label: Ways around the universal attacks
+  aliases: [beyond universal attacks, circumventing universal attacks, bounded entanglement, bounded storage]
+exponential-lower-bound-conjecture:
+  label: Conjectured exponential lower bound
+  aliases: [exponential lower bound, exponential lower bound conjecture, Banach space conjecture, Banach space]
+qpa:
+  label: Position-based authentication
+  aliases: [QPA, quantum position-based authentication, position based authentication, authentication]
+nlqc:
+  label: Non-local quantum computation
+  aliases: [NLQC, nonlocal quantum computation, non-local computation, nonlocal computation, instantaneous non-local quantum computation, instantaneous nonlocal quantum computation, INQC, instantaneous non-local computation]
+holography:
+  label: Holography
+  aliases: [AdS/CFT, AdS CFT, holographic, quantum tasks, holographic quantum tasks, connected wedge theorem, black holes]
+practicality:
+  label: Towards practicality
+  aliases: [practical, practical QPV, practicality, implementation]
+parallel-repetition:
+  label: Parallel repetition
+  aliases: [repetition, parallel repeated, sequential repetition]
+higher-dimensions:
+  label: Beyond one dimension
+  aliases: [higher dimensions, higher dimension, two dimensions, three dimensions, 2D, 3D, multi-dimensional]
+additional-features:
+  label: Additional features
+  aliases: [device independence, device-independent, DI]
+applications:
+  label: Applications
+  aliases: [application, uses]
+experiments:
+  label: Experiments
+  aliases: [experiment, experimental, experimental demonstration, demonstration]
+loss-tolerance:
+  label: Loss tolerance
+  aliases: [loss, loss-tolerant, lossy, photon loss, transmission loss]
+random-oracle-model:
+  label: Random oracle model
+  aliases: [ROM, random oracle, quantum random oracle model, QROM]
+cds:
+  label: CDS
+  aliases: [conditional disclosure of secrets, conditional disclosure, quantum CDS]
+psm:
+  label: PSM
+  aliases: [private simultaneous message, private simultaneous messages, PSQM, private simultaneous quantum message passing, private simultaneous quantum messages]

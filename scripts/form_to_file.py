@@ -99,11 +99,12 @@ def write_result(p, meta, body):
     p.write_text(D.dump_front_matter(meta, body), encoding="utf-8")
 
 
-def map_tags(raw, tags):
-    by_label = {v.lower(): k for k, v in tags.items()}
+def map_tags(raw, tags, aliases=None):
+    """Match typed topics to keys: by key, label or alias, ignoring case."""
+    aliases = aliases or {D.tag_name(k): k for k in tags}
     ok, unknown = [], []
     for t in split_list(raw):
-        k = t if t in tags else by_label.get(t.lower()) or (slug(t) if slug(t) in tags else None)
+        k = aliases.get(D.tag_name(t)) or (slug(t) if slug(t) in tags else None)
         (ok if k else unknown).append(k or t)
     return list(dict.fromkeys(ok)), unknown
 
@@ -230,9 +231,9 @@ def handle_result(f, issue, data, notes):
     title = need(f, "Title")
     kind = "open-question" if f.get("Kind") == "Open question" else "result"
     statement = need(f, "Statement")
-    tags, unknown = map_tags(f.get("Topics", ""), data["tags"])
+    tags, unknown = map_tags(f.get("Topics", ""), data["tags"], data["tag_aliases"])
     if unknown:
-        notes.append("Unknown topics left out: " + ", ".join(unknown) + ". A moderator can add them to tags.yaml.")
+        notes.append("Unknown topics left out: " + ", ".join(unknown) + ". A moderator can add them to tags.yaml (as a topic or as an alias of one).")
     keys, new = add_papers(split_list(f.get("Related papers", "")), data["papers"], notes)
     rid = D.next_result_id(data["results"])
     meta = {
@@ -325,9 +326,9 @@ def handle_paper(f, issue, data, notes):
     ident = need(f, "arXiv ID or DOI")
     if find_paper(ident, data["papers"]):
         raise FormError(f"{ident} is already in the bibliography as “{find_paper(ident, data['papers'])}”.")
-    tags, unknown = map_tags(f.get("Topics", ""), data["tags"])
+    tags, unknown = map_tags(f.get("Topics", ""), data["tags"], data["tag_aliases"])
     if unknown:
-        notes.append("Unknown topics left out: " + ", ".join(unknown) + ".")
+        notes.append("Unknown topics left out: " + ", ".join(unknown) + ". A moderator can add them to tags.yaml (as a topic or as an alias of one).")
     keys, _ = add_papers([ident], data["papers"], notes, summary=need(f, "Summary"), tags=tags)
     if not keys:
         raise FormError(f"Could not read “{ident}” as an arXiv ID or DOI.")
