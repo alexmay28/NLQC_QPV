@@ -25,6 +25,4 @@ experiments: Experiments
 loss-tolerance: Loss tolerance
 random-oracle-model: Random oracle model
 cds: CDS
-CDS: CDS
 psm: PSM
-PSM: PSM
