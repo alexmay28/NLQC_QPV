@@ -11,12 +11,12 @@
 {%- endmacro %}
 
 {% macro row(r, root) -%}
-<li class="row" data-id="{{ r.id }}">
+<li class="row{% if r.outcome == 'disproven' %} disproven{% endif %}" data-id="{{ r.id }}">
   <a class="idcol" href="{{ root }}results/{{ r.id }}.html" tabindex="-1">{{ idnum(r.id) }}</a>
   <div class="rowbody">
     <h3><a href="{{ root }}results/{{ r.id }}.html">{{ r.title }}</a></h3>
     <p class="meta">
-      {% if r.kind == 'open-question' %}<span class="pill q">Open question</span>{% endif %}
+      {% if r.outcome == 'disproven' %}<span class="pill no">Disproven</span>{% elif r.outcome == 'proven' %}<span class="pill yes">Proven</span>{% elif r.kind == 'open-question' %}<span class="pill q">Open question</span>{% endif %}
       {% if r.example %}<span class="pill ex">Example</span>{% endif %}
       {% for t in r.tags %}<span class="tag">{{ tags.get(t, t) }}</span>{% endfor %}
     </p>

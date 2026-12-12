@@ -60,7 +60,12 @@ input[type=search],select{width:100%;font:inherit;font-size:16px;min-height:44px
 .tag{font-size:13px;color:var(--grey);border:1px solid var(--line);padding:1px 8px}
 .pill{font-size:13px;font-weight:600;padding:1px 8px;border:1px solid var(--ink);text-decoration:none}
 .pill.q{background:var(--red);border-color:var(--red);color:#fff}
-.pill.dr{border-style:dashed;color:var(--grey);border-color:var(--grey)}
+.pill.no{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.pill.yes{border-color:var(--ink)}
+.row.disproven h3 a{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px;color:var(--grey)}
+.outcome{border-left:6px solid var(--ink);padding:10px 16px;margin:8px 0 16px;background:var(--soft);max-width:70ch}
+.outcome.no{border-left-color:var(--red)}
+.ohead{font-weight:800;font-stretch:112%;font-size:18px;margin-bottom:4px}
 .pill.ex{background:var(--soft);border-color:var(--line);color:var(--grey)}
 .marks{list-style:none;display:flex;flex-wrap:wrap;gap:4px 14px;margin:0;padding:0;font-size:13px}
 .marks li{display:flex;align-items:center;gap:5px}

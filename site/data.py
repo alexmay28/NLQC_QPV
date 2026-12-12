@@ -16,6 +16,8 @@ STATUS_KEYS = ["lean_statement", "lean_proof"]
 # Status keys used by earlier versions of the site. Still accepted in files, but ignored.
 RETIRED_STATUS_KEYS = {"human_checked", "literature_checked"}
 KINDS = {"result", "open-question"}
+# What became of an open question (conjecture). Only used with kind: open-question.
+OUTCOMES = {"open", "proven", "disproven"}
 
 
 class DataError(Exception):
@@ -126,6 +128,11 @@ def check(data):
             errs.append(f"{where}: kind must be one of {sorted(KINDS)}")
         if not r["_body"]:
             errs.append(f"{where}: the statement (text below the metadata) is empty")
+        if r.get("outcome") is not None:
+            if r.get("kind", "result") != "open-question":
+                errs.append(f"{where}: 'outcome' is only for entries with kind: open-question")
+            elif r["outcome"] not in OUTCOMES:
+                errs.append(f"{where}: outcome must be one of {sorted(OUTCOMES)} (got {r['outcome']!r})")
         for t in r.get("tags", []) or []:
             if t not in tags:
                 errs.append(f"{where}: unknown tag '{t}' (add it to tags.yaml)")

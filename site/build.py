@@ -88,6 +88,7 @@ def enrich(data):
         r["papers"] = r.get("papers") or []
         r["tags"] = r.get("tags") or []
         r["kind"] = r.get("kind", "result")
+        r["outcome"] = (r.get("outcome") or "open") if r["kind"] == "open-question" else None
         flags = {
             "ai_output": bool(r["ai"]),
             "lean_statement": bool(st.get("lean_statement")),
@@ -115,11 +116,12 @@ def search_index(data):
             "id": rid,
             "title": r["title"],
             "kind": r["kind"],
+            "outcome": r["outcome"],
             "tags": r["tags"],
             "flags": r["flags"],
             "notices": len(r["active_notices"]),
             "example": bool(r.get("example")),
-            "text": (r["title"] + " " + " ".join(r["tags"]) + " " + " ".join(r["papers"]) + " " + plain).lower(),
+            "text": (r["title"] + " " + (r["outcome"] or "") + " " + " ".join(r["tags"]) + " " + " ".join(r["papers"]) + " " + plain).lower(),
         })
     return rows
 
@@ -152,6 +154,7 @@ def build(out, include_examples, notices_path):
     ordered = [results[k] for k in sorted(results)]
     for r in ordered:
         r["html"] = render_md(r["_body"], papers, "../", results)
+        r["outcome_html"] = render_md(r.get("outcome_note") or "", papers, "../", results)
         for a in r["ai"]:
             a["html"] = render_md(a["_body"], papers, "../", results)
     for p in papers.values():

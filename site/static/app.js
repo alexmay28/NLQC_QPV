@@ -29,6 +29,8 @@
     const empty = document.getElementById('empty');
 
     const test = (it, f) => {
+      if (f === 'open') return it.kind === 'open-question' && it.outcome === 'open';
+      if (f === 'resolved') return it.outcome === 'proven' || it.outcome === 'disproven';
       if (f.startsWith('kind:')) return it.kind === f.slice(5);
       if (f === 'notices') return it.notices > 0;
       if (f.startsWith('!')) return !it.flags[f.slice(1)];

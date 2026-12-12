@@ -8,11 +8,12 @@
     <div class="idcol big">{{ idnum(r.id) }}</div>
     <div class="body">
       <p class="meta">
-        <span class="pill {{ 'q' if r.kind == 'open-question' else 'r' }}">{{ 'Open question' if r.kind == 'open-question' else 'Result' }}</span>
+        {% if r.outcome == 'disproven' %}<span class="pill no">Conjecture: disproven</span>{% elif r.outcome == 'proven' %}<span class="pill yes">Conjecture: proven</span>{% elif r.kind == 'open-question' %}<span class="pill q">Open question</span>{% else %}<span class="pill r">Result</span>{% endif %}
         {% if r.example %}<span class="pill ex">Example</span>{% endif %}
         {% for t in r.tags %}<span class="tag">{{ tags.get(t, t) }}</span>{% endfor %}
       </p>
       <h1>{{ r.title }}</h1>
+      {% if r.outcome in ('proven', 'disproven') %}<div class="outcome {{ 'no' if r.outcome == 'disproven' else 'yes' }}"><p class="ohead">{{ 'Disproven' if r.outcome == 'disproven' else 'Proven' }}</p>{% if r.outcome_note %}<div class="prose">{{ r.outcome_html }}</div>{% endif %}</div>{% endif %}
       <div class="statement prose">{{ r.html }}</div>
       {{ marks(r) }}
     </div>

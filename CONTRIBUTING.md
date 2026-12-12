@@ -29,6 +29,9 @@ the file and click the pencil icon. That creates a pull request for you.
 id: R-001
 title: "One line stating the result"
 kind: result            # or open-question
+# For an open question that has been settled (leave out while it is open):
+# outcome: disproven      # or proven
+# outcome_note: "Counterexample in [@somepaper2027]; see also [R-012](R-012)."
 tags: [f-route, nlqc]   # keys from tags.yaml
 papers: [bluhm2022]     # keys from papers.yaml: the papers that establish it
 added: 2026-12-11
