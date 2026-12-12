@@ -24,14 +24,13 @@
     </nav>
   </div>
 </header>
-{% if demo %}<div class="demo-note"><div class="wrap">Prototype preview. Pages marked “example” and all “working on” notices are sample data; result pages marked “draft” were drafted from the awesome-list summaries and still need a human check.</div></div>{% endif %}
+{% if demo %}<div class="demo-note"><div class="wrap">Prototype preview. Pages marked “example” and all “working on” notices are sample data; the result pages were drafted by Claude from the awesome-list summaries.</div></div>{% endif %}
 <main>
 {% block main %}{% endblock %}
 </main>
 <footer class="foot">
   <div class="wrap">
-    <p>Built {{ built | date }} from <a href="{{ gh }}">{{ repo }}</a> on GitHub. Bibliography imported from the
-      <a href="https://github.com/rellaner/awesome-position-based-quantum-cryptography">Awesome Position-Based Quantum Cryptography</a> list (CC0). <a href="{{ root }}about.html">About and contact</a>.</p>
+    <p>Built {{ built | date }} from <a href="{{ gh }}">{{ repo }}</a> on GitHub. <a href="{{ root }}about.html">About and contact</a>.</p>
   </div>
 </footer>
 <script defer src="{{ root }}static/vendor/katex/katex.min.js"></script>

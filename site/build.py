@@ -161,7 +161,10 @@ def build(out, include_examples, notices_path):
         p["summary_html"] = render_md(p.get("summary", ""), papers, "", results)
 
     nav = dict(results=ordered)
-    page("index.html", "index.html", "", page_id="results", index_json=Markup(json.dumps(search_index(data)).replace("</", "<\\/")), **nav)
+    # Front page: newest results first (by date added, then by ID)
+    newest = sorted(ordered, key=lambda r: (str(D.as_date(r.get("added")) or ""), r["id"]), reverse=True)
+    page("index.html", "index.html", "", page_id="results", index_json=Markup(json.dumps(search_index(data)).replace("</", "<\\/")),
+         **{**nav, "results": newest})
     by_year = {}
     def newest_first(p):
         # Newest year first; within a year, highest arXiv number first (it tracks the posting date).
