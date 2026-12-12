@@ -1,60 +1,55 @@
 name: Attach an AI output
-description: Unedited AI output for an existing result, or for a new one.
+description: Link an AI output, on Hexagon or as a shared transcript, to an existing result or a new one.
 title: "AI output: "
 labels: ["submission", "submission:ai-output"]
 body:
   - type: markdown
     attributes:
       value: |
-        Paste the output **unedited**. Corrections and explanations belong in an exposition or a correctness check.
+        Give **either** a [Hexagon](https://hexagonmath.org) ID **or** a link to the shared transcript.
+        With a Hexagon ID, the title, contributor and date are filled in automatically, and the fields marked
+        "not needed with a Hexagon ID" can stay empty. The output itself is not copied into the site.
+        Corrections and explanations belong in an exposition.
   - type: input
     id: result
     attributes:
       label: Result ID
-      description: Leave empty if this output is about something not on the site yet; a new draft result will be created.
+      description: Leave empty if this output is about something not on the site yet; a new result will be created.
       placeholder: R-003
+  - type: input
+    id: hexagon
+    attributes:
+      label: Hexagon ID or link
+      description: Optional. E.g. 2612.00223v1 or https://hexagonmath.org/2612.00223v1
+      placeholder: 2612.00223v1
   - type: input
     id: new_title
     attributes:
       label: Title for a new result
-      description: Only if Result ID is empty.
+      description: Only if Result ID is empty. With a Hexagon ID, defaults to the Hexagon title.
   - type: input
     id: prompter
     attributes:
       label: Prompter
-      description: Who asked the question or ran the model (your name, or theirs).
-    validations:
-      required: true
+      description: Who asked the question or ran the model. Not needed with a Hexagon ID (taken from its contributors).
   - type: input
     id: model
     attributes:
       label: Model
-      description: Model name and version.
-    validations:
-      required: true
+      description: Model name and version. Not needed with a Hexagon ID.
   - type: input
     id: date
     attributes:
       label: Date of the output
+      description: Not needed with a Hexagon ID.
       placeholder: YYYY-MM-DD
-    validations:
-      required: true
   - type: input
     id: summary
     attributes:
       label: One-sentence summary
-      description: What the output claims.
-    validations:
-      required: true
+      description: What the output claims. Not needed with a Hexagon ID (defaults to its title).
   - type: input
     id: transcript_url
     attributes:
       label: Link to the full transcript
-      description: Optional, e.g. a shared conversation link.
-  - type: textarea
-    id: output
-    attributes:
-      label: The output
-      description: Paste it here as produced. Very long outputs can be a link above instead; then write "see link".
-    validations:
-      required: true
+      description: A shared conversation link. Needed if there is no Hexagon ID.
