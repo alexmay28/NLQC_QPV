@@ -1,0 +1,51 @@
+name: Add a result or open question
+description: A new entry for the site. It becomes a pull request that a moderator reviews.
+title: "New result: "
+labels: ["submission", "submission:result"]
+body:
+  - type: input
+    id: title
+    attributes:
+      label: Title
+      description: One line stating the result, e.g. "f-routing needs linear entanglement for the inner product".
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options:
+        - Result
+        - Open question
+    validations:
+      required: true
+  - type: textarea
+    id: statement
+    attributes:
+      label: Statement
+      description: A paragraph or two. Markdown and $...$ maths work. Cite papers as [@paperkey].
+    validations:
+      required: true
+  - type: input
+    id: papers
+    attributes:
+      label: Related papers
+      description: Optional. Paper keys from the Papers page, arXiv IDs or DOIs, separated by commas. Unknown ones are added automatically.
+      placeholder: bluhm2022, 2402.18647
+  - type: input
+    id: tags
+    attributes:
+      label: Topics
+      description: Optional. Topic names from the site's topic list, separated by commas.
+      placeholder: f-routing, Bounds for concrete functions
+  - type: dropdown
+    id: source
+    attributes:
+      label: Where does this result come from?
+      options:
+        - Published or arXiv paper(s)
+        - AI output (attach it afterwards with the "Attach an AI output" form)
+        - Unpublished human work
+        - Other
+    validations:
+      required: true
