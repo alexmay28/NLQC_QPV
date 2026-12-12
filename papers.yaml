@@ -344,6 +344,7 @@ gonzales2020:
   - E. Chitambar
   year: 2020
   url: https://doi.org/10.1109/TIT.2019.2950190
+  arxiv: '1810.00994'
   doi: 10.1109/TIT.2019.2950190
   tags:
   - attacks-on-unitary-classes
@@ -610,6 +611,7 @@ apel2024:
   - D. Pérez-García
   year: 2024
   url: https://doi.org/10.1007/JHEP08(2024)152
+  arxiv: '2401.09058'
   doi: 10.1007/JHEP08(2024)152
   tags:
   - nlqc
@@ -1177,3 +1179,441 @@ may2026b:
   year: 2026
   url: https://arxiv.org/abs/2612.12420
   arxiv: '2612.12420'
+
+# Added 2026-12-12 from an arXiv search for missing QPV/NLQC papers (summaries to be written).
+clark2010:
+  title: Entanglement consumption of instantaneous nonlocal quantum measurements
+  authors:
+  - S. R. Clark
+  - A. J. Connor
+  - D. Jaksch
+  - S. Popescu
+  year: 2010
+  url: https://doi.org/10.1088/1367-2630/12/8/083034
+  doi: 10.1088/1367-2630/12/8/083034
+  arxiv: '1004.0865'
+  tags:
+  - nlqc
+speelman2012:
+  title: Position-Based Quantum Cryptography and the Garden-Hose Game
+  authors:
+  - Florian Speelman
+  year: 2012
+  url: https://arxiv.org/abs/1210.4353
+  arxiv: '1210.4353'
+  tags:
+  - f-route
+gao2013:
+  title: Enhanced No-Go Theorem for Quantum Position Verification
+  authors:
+  - Fei Gao
+  - Bin Liu
+  - Qiao-Yan Wen
+  year: 2013
+  url: https://arxiv.org/abs/1305.4254
+  arxiv: '1305.4254'
+  tags:
+  - universal-attacks
+chiu2013:
+  title: The Garden Hose Complexity for the Equality Function
+  authors:
+  - Well Y. Chiu
+  - Mario Szegedy
+  - Chengu Wang
+  - Yixin Xu
+  year: 2013
+  url: https://arxiv.org/abs/1312.7222
+  arxiv: '1312.7222'
+  tags:
+  - f-route
+nadeem2014:
+  title: Position-based quantum cryptography over untrusted networks
+  authors:
+  - Muhammad Nadeem
+  year: 2014
+  url: https://doi.org/10.1088/1054-660X/24/8/085202
+  doi: 10.1088/1054-660X/24/8/085202
+  arxiv: '1403.5925'
+  tags:
+  - other-protocols
+nadeem2014b:
+  title: Asymmetric Position-Based Quantum Cryptography
+  authors:
+  - Muhammad Nadeem
+  year: 2014
+  url: https://arxiv.org/abs/1403.7188
+  arxiv: '1403.7188'
+  tags:
+  - other-protocols
+nadeem2014c:
+  title: Secure positioning and non-local correlations
+  authors:
+  - Muhammad Nadeem
+  year: 2014
+  url: https://arxiv.org/abs/1406.3013
+  arxiv: '1406.3013'
+  tags:
+  - other-protocols
+nadeem2014d:
+  title: Unconditionally secure commitment in position-based quantum cryptography
+  authors:
+  - Muhammad Nadeem
+  year: 2014
+  url: https://doi.org/10.1038/srep06774
+  doi: 10.1038/srep06774
+  arxiv: '1406.6679'
+  tags:
+  - applications
+klauck2014:
+  title: New Bounds for the Garden-Hose Model
+  authors:
+  - Hartmut Klauck
+  - Supartha Podder
+  year: 2014
+  url: https://arxiv.org/abs/1412.4904
+  arxiv: '1412.4904'
+  tags:
+  - f-route
+nadeem2015:
+  title: 'The causal structure of Minkowski space time: possibilities and impossibilities of secure positioning'
+  authors:
+  - Muhammad Nadeem
+  year: 2015
+  url: https://arxiv.org/abs/1505.01839
+  arxiv: '1505.01839'
+  tags:
+  - other-protocols
+johnston2015:
+  title: Extended nonlocal games and monogamy-of-entanglement games
+  authors:
+  - Nathaniel Johnston
+  - Rajat Mittal
+  - Vincent Russo
+  - John Watrous
+  year: 2015
+  url: https://doi.org/10.1098/rspa.2016.0003
+  doi: 10.1098/rspa.2016.0003
+  arxiv: '1510.02083'
+  tags:
+  - bb84-qpv
+dulek2016:
+  title: Quantum homomorphic encryption for polynomial-sized circuits
+  authors:
+  - Yfke Dulek
+  - Christian Schaffner
+  - Florian Speelman
+  year: 2016
+  url: https://doi.org/10.4086/toc.2018.v014a007
+  doi: 10.4086/toc.2018.v014a007
+  arxiv: '1603.09717'
+  tags:
+  - nlqc
+ribeiro2018:
+  title: Device-independence for two-party cryptography and position verification
+  authors:
+  - Jeremy Ribeiro
+  - Le Phuc Thinh
+  - Jedrzej Kaniewski
+  - Jonas Helsen
+  - Stephanie Wehner
+  year: 2018
+  url: https://doi.org/10.1103/PhysRevA.97.062307
+  doi: 10.1103/PhysRevA.97.062307
+  arxiv: '1606.08750'
+  tags:
+  - additional-features
+ribeiro2016:
+  title: Fully general device-independence for two-party cryptography and position verification
+  authors:
+  - Jérémy Ribeiro
+  - Gláucia Murta
+  - Stephanie Wehner
+  year: 2016
+  url: https://arxiv.org/abs/1609.08487
+  arxiv: '1609.08487'
+  tags:
+  - additional-features
+christandl2021:
+  title: Asymptotic performance of port-based teleportation
+  authors:
+  - Matthias Christandl
+  - Felix Leditzky
+  - Christian Majenz
+  - Graeme Smith
+  - Florian Speelman
+  - Michael Walter
+  year: 2021
+  url: https://doi.org/10.1007/s00220-020-03884-0
+  doi: 10.1007/s00220-020-03884-0
+  arxiv: '1809.10751'
+  tags:
+  - universal-attacks
+arunachalam2020:
+  title: 'Communication memento: Memoryless communication complexity'
+  authors:
+  - Srinivasan Arunachalam
+  - Supartha Podder
+  year: 2020
+  url: https://arxiv.org/abs/2005.04068
+  arxiv: '2005.04068'
+  tags:
+  - f-route
+may2021:
+  title: Holographic quantum tasks with input and output regions
+  authors:
+  - Alex May
+  year: 2021
+  url: https://doi.org/10.1007/JHEP08(2021)055
+  doi: 10.1007/JHEP08(2021)055
+  arxiv: '2101.08855'
+  tags:
+  - holography
+may2021b:
+  title: Quantum tasks require islands on the brane
+  authors:
+  - Alex May
+  - David Wakeham
+  year: 2021
+  url: https://doi.org/10.1088/1361-6382/ac025d
+  doi: 10.1088/1361-6382/ac025d
+  arxiv: '2102.01810'
+  tags:
+  - holography
+may2023:
+  title: Non-local computation and the black hole interior
+  authors:
+  - Alex May
+  - Michelle Xu
+  year: 2023
+  url: https://arxiv.org/abs/2304.11184
+  arxiv: '2304.11184'
+  tags:
+  - holography
+  - nlqc
+yu2023:
+  title: Instantaneous nonlocal quantum computation and circuit depth reduction
+  authors:
+  - Li Yu
+  - Jie Xu
+  - Fuqun Wang
+  - Chui-Ping Yang
+  year: 2023
+  url: https://arxiv.org/abs/2306.09326
+  arxiv: '2306.09326'
+  tags:
+  - nlqc
+fei2023:
+  title: Efficient Quantum Algorithm for Port-based Teleportation
+  authors:
+  - Jiani Fei
+  - Sydney Timmerman
+  - Patrick Hayden
+  year: 2023
+  url: https://arxiv.org/abs/2310.01637
+  arxiv: '2310.01637'
+  tags:
+  - universal-attacks
+  - holography
+asadi2025b:
+  title: Conditional disclosure of secrets with quantum resources
+  authors:
+  - Vahid R. Asadi
+  - Kohdai Kuroiwa
+  - Debbie Leung
+  - Alex May
+  - Sabrina Pasterski
+  - Chris Waddell
+  year: 2025
+  url: https://doi.org/10.22331/q-2025-10-16-1885
+  doi: 10.22331/q-2025-10-16-1885
+  arxiv: '2404.14491'
+  tags:
+  - nlqc
+  - cds
+ananth2024:
+  title: Unclonable Secret Sharing
+  authors:
+  - Prabhanjan Ananth
+  - Vipul Goyal
+  - Jiahui Liu
+  - Qipeng Liu
+  year: 2024
+  url: https://arxiv.org/abs/2406.11008
+  arxiv: '2406.11008'
+  tags:
+  - other-protocols
+leutheusser2024:
+  title: Superadditivity in large $N$ field theories and performance of quantum tasks
+  authors:
+  - Samuel Leutheusser
+  - Hong Liu
+  year: 2024
+  url: https://arxiv.org/abs/2411.04183
+  arxiv: '2411.04183'
+  tags:
+  - holography
+bartusek2024:
+  title: On the Power of Oblivious State Preparation
+  authors:
+  - James Bartusek
+  - Dakshita Khurana
+  year: 2024
+  url: https://arxiv.org/abs/2411.04234
+  arxiv: '2411.04234'
+  tags:
+  - classical-communication-protocols
+girish2026b:
+  title: Comparing classical and quantum conditional disclosure of secrets
+  authors:
+  - Uma Girish
+  - Alex May
+  - Leo Orshansky
+  - Chris Waddell
+  year: 2026
+  url: https://doi.org/10.22331/q-2026-04-01-2049
+  doi: 10.22331/q-2026-04-01-2049
+  arxiv: '2505.02939'
+  tags:
+  - nlqc
+  - cds
+coladangelo2025:
+  title: The curious case of "XOR repetition" of monogamy-of-entanglement games
+  authors:
+  - Andrea Coladangelo
+  - Qipeng Liu
+  - Ziyi Xie
+  year: 2025
+  url: https://arxiv.org/abs/2509.01831
+  arxiv: '2509.01831'
+  tags:
+  - parallel-repetition
+caceres2025:
+  title: Lorentzian threads and nonlocal computation in holography
+  authors:
+  - Elena Cáceres
+  - Rafael Carrasco
+  - Juan F. Pedraza
+  year: 2025
+  url: https://arxiv.org/abs/2512.07963
+  arxiv: '2512.07963'
+  tags:
+  - holography
+cleve2026:
+  title: Lower bounds on non-local computation from controllable correlation
+  authors:
+  - Richard Cleve
+  - Alex May
+  year: 2026
+  url: https://arxiv.org/abs/2602.00255
+  arxiv: '2602.00255'
+  tags:
+  - nlqc
+gilboa2026:
+  title: Decentralized Consensus from Quantum Proof of Position
+  authors:
+  - Dar Gilboa
+  - Siddhartha Jain
+  - Or Sattath
+  year: 2026
+  url: https://arxiv.org/abs/2602.22195
+  arxiv: '2602.22195'
+  tags:
+  - applications
+may2026c:
+  title: Entanglement cost in non-local quantum computation
+  authors:
+  - Alex May
+  year: 2026
+  url: https://arxiv.org/abs/2605.02840
+  arxiv: '2605.02840'
+  tags:
+  - nlqc
+girish2026c:
+  title: New bounds on private simultaneous quantum message passing
+  authors:
+  - Uma Girish
+  - Alex May
+  - Natalie Parham
+  - Henry Yuen
+  year: 2026
+  url: https://arxiv.org/abs/2606.12557
+  arxiv: '2606.12557'
+  tags:
+  - nlqc
+  - psm
+bogner2026b:
+  title: Security evaluation of quantum distance-bounding protocols via semidefinite programming
+  authors:
+  - Kevin Bogner
+  - Aysajan Abidin
+  - Dave Singelee
+  - Bart Preneel
+  year: 2026
+  url: https://arxiv.org/abs/2607.13464
+  arxiv: '2607.13464'
+  tags:
+  - other-protocols
+naig2026:
+  title: Parallel Repetition in the Two-Player Quantum Cloning Game
+  authors:
+  - Eli Coe Naig
+  - Stephen A. Fenner
+  year: 2026
+  url: https://arxiv.org/abs/2608.00930
+  arxiv: '2608.00930'
+  tags:
+  - parallel-repetition
+beigi2026:
+  title: Norm Bounds on Sums of Positive Operators with Applications to Monogamy Games and Quantum Key
+    Distribution
+  authors:
+  - Salman Beigi
+  - Marco Tomamichel
+  year: 2026
+  url: https://arxiv.org/abs/2611.05943
+  arxiv: '2611.05943'
+  tags:
+  - bb84-qpv
+hasegawa2026b:
+  title: Scrambling leads to entanglement cost in NLQC
+  authors:
+  - Atsuya Hasegawa
+  - Alex May
+  year: 2026
+  url: https://arxiv.org/abs/2611.23378
+  arxiv: '2611.23378'
+  tags:
+  - nlqc
+curchod2026:
+  title: Authenticating quantum key distribution through random position checks
+  authors:
+  - Florian J. Curchod
+  - Erik Woodhead
+  - Cameron Foreman
+  - Marcel Mordarski
+  - Harry Buhrman
+  year: 2026
+  url: https://arxiv.org/abs/2611.26542
+  arxiv: '2611.26542'
+  tags:
+  - applications
+  - bb84-qpv
+bogner2026c:
+  title: Linear entanglement suffices for $f$-routing
+  authors:
+  - Kevin Bogner
+  year: 2026
+  url: https://arxiv.org/abs/2611.30947
+  arxiv: '2611.30947'
+  tags:
+  - f-route
+folkertsma2026b:
+  title: Shallow quantum circuits are deeper than you think
+  authors:
+  - Marten Folkertsma
+  - Florian Speelman
+  year: 2026
+  url: https://arxiv.org/abs/2612.02413
+  arxiv: '2612.02413'
+  tags:
+  - nlqc
