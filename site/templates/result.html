@@ -124,7 +124,7 @@
     <div class="wrap"><div class="split">
       <h2 class="side">Page</h2>
       <div class="body small muted">
-        <p>Added {{ r.added | date }}. <a href="{{ gh }}/edit/main/{{ 'examples/' if r.example }}results/{{ r.id }}.md">Edit this page on GitHub</a> · <a href="{{ gh }}/commits/main/{{ 'examples/' if r.example }}results/{{ r.id }}.md">history</a></p>
+        <p>Added {{ r.added | date }}.{% if r.updated and r.updated != r.added %} Last updated {{ r.updated | date }}.{% endif %} <a href="{{ gh }}/edit/main/{{ 'examples/' if r.example }}results/{{ r.id }}.md">Edit this page on GitHub</a> · <a href="{{ gh }}/commits/main/{{ 'examples/' if r.example }}results/{{ r.id }}.md">history</a></p>
       </div>
     </div>
   </div>

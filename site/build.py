@@ -13,6 +13,7 @@ import html
 import json
 import re
 import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -65,6 +66,38 @@ def render_md(text, papers, root, results):
     out = markdown.markdown(text, extensions=["extra", "sane_lists"])
     out = re.sub(r"\x00(\d+)\x00", lambda m: html.escape(stash[int(m.group(1))], quote=False), out)
     return Markup(out)
+
+
+def git_last_changed(repo):
+    """Map each file under results/ and ai-outputs/ to the time of the last commit that changed it.
+
+    Returns {} when git history is unavailable or shallow, so the caller falls back to `added`."""
+    def git(*args):
+        return subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True, check=True).stdout
+    try:
+        if git("rev-parse", "--is-shallow-repository").strip() == "true":
+            print("note: shallow git history; ordering results by date added", file=sys.stderr)
+            return {}
+        log = git("log", "--format=%x00%cI", "--name-only", "--", "results", "ai-outputs")
+    except (OSError, subprocess.CalledProcessError):
+        return {}
+    last, when = {}, None
+    for line in log.splitlines():
+        if line.startswith("\x00"):
+            when = dt.datetime.fromisoformat(line[1:])
+        elif line.strip() and when is not None:
+            last.setdefault(line.strip(), when)
+    return last
+
+
+def updated_at(rid, r, changed):
+    """Latest of: the date added, the last change to the result's file, the last change to its AI outputs."""
+    times = [t for path, t in changed.items()
+             if path == f"results/{rid}.md" or path.startswith(f"ai-outputs/{rid}/")]
+    added = D.as_date(r.get("added"))
+    if added:
+        times.append(dt.datetime(added.year, added.month, added.day, tzinfo=dt.timezone.utc))
+    return max(times, key=lambda t: t.astimezone(dt.timezone.utc)) if times else None
 
 
 def enrich(data):
@@ -165,8 +198,15 @@ def build(out, include_examples, notices_path):
         p["summary_html"] = render_md(p.get("summary", ""), papers, "", results)
 
     nav = dict(results=ordered)
-    # Front page: newest results first (by date added, then by ID)
-    newest = sorted(ordered, key=lambda r: (str(D.as_date(r.get("added")) or ""), r["id"]), reverse=True)
+    # Front page: most recently updated results first (last change to the result or its AI outputs,
+    # from git history; falls back to the date added), then by ID
+    changed = git_last_changed(HERE.parent)
+    epoch = dt.datetime(1970, 1, 1, tzinfo=dt.timezone.utc)
+    for r in ordered:
+        u = updated_at(r["id"], r, changed)
+        r["updated"] = u.date() if u else None
+        r["_updated_sort"] = u.astimezone(dt.timezone.utc) if u else epoch
+    newest = sorted(ordered, key=lambda r: (r["_updated_sort"], r["id"]), reverse=True)
     page("index.html", "index.html", "", page_id="results", index_json=Markup(json.dumps(search_index(data)).replace("</", "<\\/")),
          **{**nav, "results": newest})
     by_year = {}
