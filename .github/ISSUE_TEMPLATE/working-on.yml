@@ -1,0 +1,36 @@
+name: I'm working on this
+description: Tell others what you are doing on a result. A courtesy, not a claim.
+title: "Working on: "
+labels: ["working-on"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Posting a notice tells others what you are doing so effort isn't duplicated. It is not a claim:
+        anyone may still work on the result, but they are asked to message you here first.
+        Notices with no update for 90 days are marked inactive; any comment renews them.
+  - type: input
+    id: result
+    attributes:
+      label: Result ID
+      description: The ID on the result's page, e.g. R-003.
+      placeholder: R-003
+    validations:
+      required: true
+  - type: dropdown
+    id: activity
+    attributes:
+      label: What are you doing?
+      options:
+        - Writing an exposition
+        - Extending the result
+        - Formalising in Lean
+        - Checking correctness
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: Optional. What direction, roughly how long, whether you'd welcome collaborators.
