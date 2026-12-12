@@ -870,7 +870,9 @@ hasegawa2026:
   arxiv: '2609.24291'
   tags:
   - concrete-function-bounds
-  summary: Gives linear lower bounds for perfect attacks for the inner product function.
+  summary: Lower-bounds the shared randomness of robust CDS by the log of deterministic SMP complexity
+    (tight for equality), and gives a sign-rank lower bound for one-sided-perfect $f$-routing, which is
+    linear for the inner product.
 may2026:
   title: Quantum gate lower bounds for loss-tolerant position verification
   authors:
