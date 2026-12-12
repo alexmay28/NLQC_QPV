@@ -1,0 +1,39 @@
+name: Record a check
+description: Record that you checked a result for correctness, or formalised it in Lean.
+title: "Check: "
+labels: ["submission", "submission:status"]
+body:
+  - type: input
+    id: result
+    attributes:
+      label: Result ID
+      placeholder: R-003
+    validations:
+      required: true
+  - type: dropdown
+    id: check
+    attributes:
+      label: Which check?
+      options:
+        - Checked for correctness
+        - "Lean: statement formalised"
+        - "Lean: proof formalised"
+    validations:
+      required: true
+  - type: input
+    id: by
+    attributes:
+      label: Checked by
+      description: Your name as it should appear on the site.
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Link
+      description: Optional. Lean code, notes, or a related discussion. For Lean checks, link the exact declaration.
+  - type: textarea
+    id: note
+    attributes:
+      label: Note
+      description: Optional. What you checked and anything you found.
