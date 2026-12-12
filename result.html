@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% from "macros.html" import idnum, marks %}
+{% block title %}{{ r.id }}: {{ r.title }} · {{ site.title }}{% endblock %}
+{% block main %}
+{% set form = gh ~ '/issues/new?template=' %}
+<article class="result">
+  <div class="wrap split">
+    <div class="idcol big">{{ idnum(r.id) }}</div>
+    <div class="body">
+      <p class="meta">
+        <span class="pill {{ 'q' if r.kind == 'open-question' else 'r' }}">{{ 'Open question' if r.kind == 'open-question' else 'Result' }}</span>
+        {% if r.example %}<span class="pill ex">Example</span>{% endif %}
+        {% for t in r.tags %}<span class="tag">{{ tags.get(t, t) }}</span>{% endfor %}
+      </p>
+      <h1>{{ r.title }}</h1>
+      <div class="statement prose">{{ r.html }}</div>
+      {{ marks(r) }}
+    </div>
+  </div>
+
+  <section class="band">
+    <div class="wrap"><div class="split">
+      <h2 class="side">Status</h2>
+      <div class="body">
+        <table class="stack status">
+          <thead><tr><th>Check</th><th>State</th><th>Who and when</th></tr></thead>
+          <tbody>
+          {% for s in r.status_rows %}
+            <tr class="{{ 'on' if s.on else 'off' }}">
+              <td>{{ s.label }}</td>
+              <td>{{ 'Yes' if s.on else 'Not yet' }}</td>
+              <td>
+                {% if s.entry %}{{ s.entry.by }}, {{ s.entry.date | date }}{% if s.entry.url %} · <a href="{{ s.entry.url }}">link</a>{% endif %}{% if s.entry.note %}<br><span class="muted">{{ s.entry.note }}</span>{% endif %}
+                {% elif s.key == 'ai_output' and s.on %}{{ r.ai | length }} attached below
+                {% elif s.key == 'has_writing' and s.on %}{{ r.papers | length }} paper{{ 's' if r.papers|length != 1 }}{% if r.expositions %}, {{ r.expositions | length }} exposition{{ 's' if r.expositions|length != 1 }}{% endif %}
+                {% elif not s.on and s.key not in ('ai_output', 'has_writing') %}<a href="{{ form }}status.yml&result={{ r.id }}">Record a check</a>{% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap"><div class="split">
+      <h2 class="side">Working on this</h2>
+      <div class="body">
+        {% if r.notices %}
+        <ul class="notices">
+          {% for n in r.notices %}
+          <li class="{{ 'inactive' if n.inactive }}">
+            <p><b>{{ n.activity }}</b>, by <a href="https://github.com/{{ n.author }}">{{ n.author }}</a>
+              <span class="muted">· since {{ n.created | date }}{% if n.updated and n.updated != n.created %}, updated {{ n.updated | date }}{% endif %}{% if n.inactive %} · inactive (no update for 90 days){% endif %}</span></p>
+            {% if n.details %}<p>{{ n.details }}</p>{% endif %}
+            <p><a href="{{ n.url }}">Discussion #{{ n.number }}</a></p>
+          </li>
+          {% endfor %}
+        </ul>
+        {% else %}<p class="muted">Nobody has said they are working on this yet.</p>{% endif %}
+        <p class="actions"><a class="btn" href="{{ form }}working-on.yml&result={{ r.id }}">I'm working on this</a></p>
+        <p class="small muted">Saying you are working on something is a courtesy, not a claim. Before starting on something another person has flagged, message them in their notice's discussion.</p>
+      </div>
+    </div>
+  </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap"><div class="split">
+      <h2 class="side">Human writing</h2>
+      <div class="body">
+        {% if r.papers %}
+        <h3>Original papers</h3>
+        <ul class="papers">
+          {% for k in r.papers %}{% set p = papers[k] %}
+          <li><a href="{{ root }}papers.html#{{ k }}">{{ p.title }}</a> <span class="muted">— {{ p.authors | join(', ') }} ({{ p.year }})</span>
+            <div class="small">{{ p.summary_html }}</div></li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+        {% if r.expositions %}
+        <h3>Expositions</h3>
+        <ul class="papers">
+          {% for e in r.expositions %}
+          <li><a href="{{ e.url }}">{{ e.title }}</a> <span class="muted">— {{ e.authors if e.authors is string else e.authors | join(', ') }}{% if e.date %} ({{ e.date | date }}){% endif %}</span></li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+        {% if not r.papers and not r.expositions %}<p class="hotline">No human writing covers this yet.</p>{% endif %}
+        <p class="actions"><a class="btn ghost" href="{{ form }}add-exposition.yml&result={{ r.id }}">Add an exposition</a></p>
+      </div>
+    </div>
+  </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap"><div class="split">
+      <h2 class="side">AI outputs</h2>
+      <div class="body">
+        {% for a in r.ai %}
+        <div class="ai">
+          <p class="ai-head"><b>Unedited AI output</b> · asked by {{ a.prompter }} · {{ a.model }} · {{ a.date | date }}{% if a.transcript_url %} · <a href="{{ a.transcript_url }}">full transcript</a>{% endif %}</p>
+          {% if a.summary %}<p class="small muted">{{ a.summary }}</p>{% endif %}
+          <div class="prose">{{ a.html }}</div>
+        </div>
+        {% else %}<p class="muted">None attached.</p>{% endfor %}
+        <p class="actions"><a class="btn ghost" href="{{ form }}add-ai-output.yml&result={{ r.id }}">Attach an AI output</a></p>
+      </div>
+    </div>
+  </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap"><div class="split">
+      <h2 class="side">Page</h2>
+      <div class="body small muted">
+        <p>Added {{ r.added | date }}. <a href="{{ gh }}/edit/main/{{ 'examples/' if r.example }}results/{{ r.id }}.md">Edit this page on GitHub</a> · <a href="{{ gh }}/commits/main/{{ 'examples/' if r.example }}results/{{ r.id }}.md">history</a></p>
+      </div>
+    </div>
+  </div>
+  </section>
+</article>
+{% endblock %}
