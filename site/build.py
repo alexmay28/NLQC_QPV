@@ -163,7 +163,14 @@ def build(out, include_examples, notices_path):
     nav = dict(results=ordered)
     page("index.html", "index.html", "", page_id="results", index_json=Markup(json.dumps(search_index(data)).replace("</", "<\\/")), **nav)
     by_year = {}
-    for p in sorted(papers.values(), key=lambda p: (-int(p.get("year") or 0), p["short"])):
+    def newest_first(p):
+        # Newest year first; within a year, highest arXiv number first (it tracks the posting date).
+        # Papers without an arXiv ID come after those with one, by first author.
+        ax = re.fullmatch(r"(\d{4})\.(\d{4,5})", str(p.get("arxiv") or ""))
+        axkey = (-int(ax.group(1)), -int(ax.group(2))) if ax else (1, 0)
+        return (-int(p.get("year") or 0), axkey, p["short"])
+
+    for p in sorted(papers.values(), key=newest_first):
         by_year.setdefault(p.get("year"), []).append(p)
     page("papers.html", "papers.html", "", page_id="papers", by_year=by_year, **nav)
     page("how.html", "how-it-works.html", "", page_id="how", **nav)
