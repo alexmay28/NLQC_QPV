@@ -1,0 +1,29 @@
+name: Add a paper
+description: Add a paper to the bibliography. Title, authors and year are filled in automatically.
+title: "Paper: "
+labels: ["submission", "submission:paper"]
+body:
+  - type: input
+    id: identifier
+    attributes:
+      label: arXiv ID or DOI
+      placeholder: 2402.18647 or 10.22331/q-2025-01-21-1604
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: One or two factual sentences on what the paper shows, in the style of the existing list.
+    validations:
+      required: true
+  - type: input
+    id: tags
+    attributes:
+      label: Topics
+      description: Optional. Topic names from the site's topic list, separated by commas.
+  - type: input
+    id: results
+    attributes:
+      label: Results it establishes
+      description: Optional. Result IDs this paper proves or covers, separated by commas.
