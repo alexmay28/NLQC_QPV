@@ -1133,3 +1133,11 @@ guo2026:
   - applications
   summary: Uses prover’s ability to pass position verification as the definition of its physical presence
     at the asserted position.
+
+may2026b:
+  title: Conditional disclosure of secrets with polynomial randomness and quantum communication
+  authors:
+  - Alex May
+  year: 2026
+  url: https://arxiv.org/abs/2612.12420
+  arxiv: '2612.12420'
