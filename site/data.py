@@ -12,6 +12,8 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 RESULT_ID = re.compile(r"^R-\d{3,}$")
+HEXAGON_ID = re.compile(r"^\d{4}\.\d{4,5}(v\d+)?$")
+HEXAGON_URL = "https://hexagonmath.org/"
 STATUS_KEYS = ["lean_statement", "lean_proof"]
 # Status keys used by earlier versions of the site. Still accepted in files, but ignored.
 RETIRED_STATUS_KEYS = {"human_checked", "literature_checked"}
@@ -168,11 +170,14 @@ def check(data):
         where = str(Path(a["_path"]).relative_to(ROOT))
         if a.get("result") not in results:
             errs.append(f"{where}: belongs to unknown result '{a.get('result')}'")
-        for f in ("prompter", "model", "date"):
+        hx = a.get("hexagon")
+        if hx is not None and not HEXAGON_ID.match(str(hx)):
+            errs.append(f"{where}: hexagon should be an ID like 2612.00223v1 (got {hx!r})")
+        for f in ("prompter", "date") + (() if hx else ("model",)):
             if not a.get(f):
                 errs.append(f"{where}: missing '{f}'")
-        if not a["_body"] and not a.get("transcript_url"):
-            errs.append(f"{where}: needs either the output text or a transcript_url")
+        if not a["_body"] and not a.get("transcript_url") and not hx:
+            errs.append(f"{where}: needs a hexagon ID or a transcript_url")
     return errs
 
 

@@ -153,6 +153,24 @@ def lookup_paper(ident):
     return entry
 
 
+def lookup_hexagon(hid):
+    """Title, contributors and date from Hexagon's arXiv-compatible query API (best effort)."""
+    try:
+        xml = fetch(f"https://hexagonmath.org/api/query?id_list={hid}")
+        ns = {"a": "http://www.w3.org/2005/Atom"}
+        e = ET.fromstring(xml).find("a:entry", ns)
+        if e is None:
+            return {}
+        pub = e.findtext("a:published", "", ns)[:10]
+        return {
+            "title": re.sub(r"\s+", " ", e.findtext("a:title", "", ns)).strip() or None,
+            "authors": [a.findtext("a:name", "", ns) for a in e.findall("a:author", ns)],
+            "date": dt.date.fromisoformat(pub) if pub else None,
+        }
+    except Exception:  # noqa: BLE001
+        return {}
+
+
 def paper_key(entry, papers):
     first = (entry.get("authors") or ["anon"])[0].split()[-1] if entry.get("authors") else "anon"
     base = f"{slug(first)}{entry.get('year') or ''}"
@@ -229,14 +247,31 @@ def handle_result(f, issue, data, notes):
 
 def handle_ai(f, issue, data, notes):
     rid_raw = f.get("Result ID", "").strip()
-    summary = need(f, "One-sentence summary")
+    hx_raw = f.get("Hexagon ID or link", "").strip()
+    hx, hxmeta = None, {}
+    transcript = f.get("Link to the full transcript", "").strip()
+    if hx_raw:
+        m = re.search(r"(\d{4}\.\d{4,5}(?:v\d+)?)", hx_raw)
+        if not m:
+            raise FormError(f"“{hx_raw}” doesn't look like a Hexagon ID (they look like 2612.00223v1).")
+        hx = m.group(1)
+        hxmeta = lookup_hexagon(hx)
+    elif not transcript:
+        raise FormError("Give either a Hexagon ID or a link to the transcript; the output itself is not pasted into the site.")
+    elif not transcript.startswith(("http://", "https://")):
+        raise FormError(f"The transcript link should start with https:// (got “{transcript}”).")
+        if not hxmeta:
+            notes.append(f"Could not fetch details for hexagon:{hx}; check the title, prompter and date by hand.")
+    summary = (f.get("One-sentence summary", "").strip() or hxmeta.get("title")
+               or (f"See hexagon:{hx}." if hx else need(f, "One-sentence summary")))
     if rid_raw:
         rid = norm_rid(rid_raw)
         if rid not in data["results"]:
             raise FormError(f"There is no result {rid} on the site.")
         created = ""
     else:
-        title = need(f, "Title for a new result")
+        title = (f.get("Title for a new result", "").strip() or hxmeta.get("title")
+                 or (f"Result from hexagon:{hx} (title to fill in)" if hx else need(f, "Title for a new result")))
         rid = D.next_result_id(data["results"])
         meta = {
             "id": rid, "title": title, "kind": "result", "tags": [], "papers": [],
@@ -246,8 +281,10 @@ def handle_ai(f, issue, data, notes):
         }
         write_result(result_path(rid), meta, summary + "\n\n*Statement to be written by a person; see the AI output below.*")
         created = f" Creates new result **{rid}**: {title}."
-    date = D.as_date(need(f, "Date of the output").strip())
-    prompter = need(f, "Prompter")
+    date_raw = f.get("Date of the output", "").strip()
+    date = D.as_date(date_raw) if date_raw else hxmeta.get("date") or (issue["date"] if hx else D.as_date(need(f, "Date of the output")))
+    prompter = (f.get("Prompter", "").strip() or ", ".join(hxmeta.get("authors") or [])
+                or (issue["user"] if hx else need(f, "Prompter")))
     out_dir = ROOT / "ai-outputs" / rid
     out_dir.mkdir(parents=True, exist_ok=True)
     p = out_dir / f"{date.isoformat()}-{slug(prompter)}.md"
@@ -256,12 +293,15 @@ def handle_ai(f, issue, data, notes):
         p = out_dir / f"{date.isoformat()}-{slug(prompter)}-{n}.md"
         n += 1
     meta = {
-        "result": rid, "prompter": prompter, "model": need(f, "Model"), "date": date,
-        "transcript_url": f.get("Link to the full transcript") or None, "summary": summary,
+        "result": rid, "hexagon": hx, "title": hxmeta.get("title"), "prompter": prompter,
+        "model": f.get("Model", "").strip() or (None if hx else need(f, "Model")), "date": date,
+        "transcript_url": transcript or None, "summary": summary,
         "submitted_by": issue["user"], "submitted_in": issue["url"],
     }
-    p.write_text(D.dump_front_matter(meta, need(f, "The output")), encoding="utf-8")
-    return f"AI output for {rid} ({prompter})", f"Attaches an AI output by {prompter} to **{rid}**.{created}"
+    meta = {k: v for k, v in meta.items() if v is not None}
+    p.write_text(D.dump_front_matter(meta, ""), encoding="utf-8")
+    what = f"hexagon:{hx}" if hx else "an AI output"
+    return f"AI output for {rid} ({prompter})", f"Attaches {what} by {prompter} to **{rid}**.{created}"
 
 
 def handle_exposition(f, issue, data, notes):

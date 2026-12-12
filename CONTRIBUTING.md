@@ -47,7 +47,10 @@ other results as [R-002](R-002).
 
 ### An AI output (`ai-outputs/R-001/2026-12-01-your-name.md`)
 
-See `ai-outputs/_TEMPLATE.md`. Paste the output unedited; corrections belong in an exposition or a check.
+See `ai-outputs/_TEMPLATE.md`. Give either its Hexagon ID
+(`hexagon: 2612.00223v1`) to link a write-up posted on [Hexagon](https://hexagonmath.org), the way papers link to arXiv,
+or a `transcript_url` linking to the shared conversation. The output itself is not copied into the site.
+Corrections belong in an exposition.
 
 ### A paper (`papers.yaml`)
 

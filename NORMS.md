@@ -18,7 +18,8 @@ to chase anyone; editing the notice renews it, and closing it withdraws it.
 **Some overlap is welcome.** Several expositions of the same result, from different angles, all have
 value. The duplication worth avoiding is two people racing to write the same paper.
 
-**AI outputs are posted unedited.** They carry the prompter's name as credit for asking the question.
+**AI outputs are linked, not rewritten.** They live on Hexagon or in a shared transcript, and carry the
+prompter's name as credit for asking the question.
 Corrections, explanations and judgements go in expositions and in named checks.
 
 **Expositions are what vouch for a result.** A result with an exposition has been read, understood and

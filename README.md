@@ -4,7 +4,7 @@ A community website for results in quantum position verification (QPV) and non-l
 computation (NLQC). Each entry is a **result** or an **open question**. Attached to it are:
 
 - **human writing**: the original papers and any expositions;
-- **unedited AI outputs**, with the prompter, model and date;
+- **AI outputs**, linked on Hexagon or as a transcript, with the prompter, model and date;
 - **Lean formalisations** (statement and proof) with a named person, date and link;
 - **“working on this” notices**, so people can see who is doing what.
 

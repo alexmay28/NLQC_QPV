@@ -102,7 +102,14 @@
       <div class="body">
         {% for a in r.ai %}
         <div class="ai">
-          <p class="ai-head"><b>Unedited AI output</b> · asked by {{ a.prompter }} · {{ a.model }} · {{ a.date | date }}{% if a.transcript_url %} · <a href="{{ a.transcript_url }}">full transcript</a>{% endif %}</p>
+          {% if a.hexagon %}
+          <p class="ai-head"><b>AI output on Hexagon</b> · {{ a.prompter }}{% if a.model %} · {{ a.model }}{% endif %} · {{ a.date | date }}</p>
+          <p class="pt"><a href="{{ hexagon_url }}{{ a.hexagon }}">{{ a.title or ('hexagon:' ~ a.hexagon) }}</a></p>
+          <p class="small muted">hexagon:{{ a.hexagon }}{% if a.transcript_url %} · <a href="{{ a.transcript_url }}">full transcript</a>{% endif %}</p>
+          {% else %}
+          <p class="ai-head"><b>AI output</b> · asked by {{ a.prompter }} · {{ a.model }} · {{ a.date | date }}</p>
+          {% if a.transcript_url %}<p class="pt"><a href="{{ a.transcript_url }}">{{ a.title or 'Open the transcript' }}</a></p>{% endif %}
+          {% endif %}
           {% if a.summary %}<p class="small muted">{{ a.summary }}</p>{% endif %}
           <div class="prose">{{ a.html }}</div>
         </div>

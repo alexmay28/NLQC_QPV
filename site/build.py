@@ -121,7 +121,7 @@ def search_index(data):
             "flags": r["flags"],
             "notices": len(r["active_notices"]),
             "example": bool(r.get("example")),
-            "text": (r["title"] + " " + (r["outcome"] or "") + " " + " ".join(r["tags"]) + " " + " ".join(r["papers"]) + " " + plain).lower(),
+            "text": (r["title"] + " " + (r["outcome"] or "") + " " + " ".join(str(a.get("hexagon") or "") for a in r["ai"]) + " " + " ".join(r["tags"]) + " " + " ".join(r["papers"]) + " " + plain).lower(),
         })
     return rows
 
@@ -139,7 +139,7 @@ def build(out, include_examples, notices_path):
     env.globals.update(
         site=site, tags=tags, papers=papers, byid=results, repo=repo,
         gh=f"https://github.com/{repo}", demo=include_examples, built=data["today"],
-        status_labels=STATUS_LABELS,
+        status_labels=STATUS_LABELS, hexagon_url=D.HEXAGON_URL,
     )
     out = Path(out)
     if out.exists():
