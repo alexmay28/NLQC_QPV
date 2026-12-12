@@ -17,7 +17,7 @@
     <h3><a href="{{ root }}results/{{ r.id }}.html">{{ r.title }}</a></h3>
     <p class="meta">
       {% if r.kind == 'open-question' %}<span class="pill q">Open question</span>{% endif %}
-      {% if r.example %}<span class="pill ex">Example</span>{% elif r.draft %}<span class="pill dr">Draft</span>{% endif %}
+      {% if r.example %}<span class="pill ex">Example</span>{% endif %}
       {% for t in r.tags %}<span class="tag">{{ tags.get(t, t) }}</span>{% endfor %}
     </p>
     {{ marks(r) }}

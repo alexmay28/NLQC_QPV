@@ -9,11 +9,10 @@
     <div class="body">
       <p class="meta">
         <span class="pill {{ 'q' if r.kind == 'open-question' else 'r' }}">{{ 'Open question' if r.kind == 'open-question' else 'Result' }}</span>
-        {% if r.example %}<span class="pill ex">Example</span>{% elif r.draft %}<span class="pill dr">Draft</span>{% endif %}
+        {% if r.example %}<span class="pill ex">Example</span>{% endif %}
         {% for t in r.tags %}<span class="tag">{{ tags.get(t, t) }}</span>{% endfor %}
       </p>
       <h1>{{ r.title }}</h1>
-      {% if r.draft %}<p class="note">This page was drafted from the summaries in the awesome list and has not been checked by a person yet. Corrections welcome: <a href="{{ gh }}/edit/main/results/{{ r.id }}.md">edit on GitHub</a>.</p>{% endif %}
       <div class="statement prose">{{ r.html }}</div>
       {{ marks(r) }}
     </div>
