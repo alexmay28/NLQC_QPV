@@ -1228,44 +1228,6 @@ chiu2013:
   arxiv: '1312.7222'
   tags:
   - f-route
-nadeem2014:
-  title: Position-based quantum cryptography over untrusted networks
-  authors:
-  - Muhammad Nadeem
-  year: 2014
-  url: https://doi.org/10.1088/1054-660X/24/8/085202
-  doi: 10.1088/1054-660X/24/8/085202
-  arxiv: '1403.5925'
-  tags:
-  - other-protocols
-nadeem2014b:
-  title: Asymmetric Position-Based Quantum Cryptography
-  authors:
-  - Muhammad Nadeem
-  year: 2014
-  url: https://arxiv.org/abs/1403.7188
-  arxiv: '1403.7188'
-  tags:
-  - other-protocols
-nadeem2014c:
-  title: Secure positioning and non-local correlations
-  authors:
-  - Muhammad Nadeem
-  year: 2014
-  url: https://arxiv.org/abs/1406.3013
-  arxiv: '1406.3013'
-  tags:
-  - other-protocols
-nadeem2014d:
-  title: Unconditionally secure commitment in position-based quantum cryptography
-  authors:
-  - Muhammad Nadeem
-  year: 2014
-  url: https://doi.org/10.1038/srep06774
-  doi: 10.1038/srep06774
-  arxiv: '1406.6679'
-  tags:
-  - applications
 klauck2014:
   title: New Bounds for the Garden-Hose Model
   authors:
@@ -1276,15 +1238,6 @@ klauck2014:
   arxiv: '1412.4904'
   tags:
   - f-route
-nadeem2015:
-  title: 'The causal structure of Minkowski space time: possibilities and impossibilities of secure positioning'
-  authors:
-  - Muhammad Nadeem
-  year: 2015
-  url: https://arxiv.org/abs/1505.01839
-  arxiv: '1505.01839'
-  tags:
-  - other-protocols
 johnston2015:
   title: Extended nonlocal games and monogamy-of-entanglement games
   authors:
