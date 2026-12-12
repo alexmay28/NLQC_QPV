@@ -26,7 +26,6 @@
       <button type="button" class="chip" data-f="notices" aria-pressed="false">Someone working on it</button>
       <button type="button" class="chip" data-f="!has_writing" aria-pressed="false">Needs an exposition</button>
       <button type="button" class="chip" data-f="ai_output" aria-pressed="false">Has AI output</button>
-      <button type="button" class="chip" data-f="!human_checked" aria-pressed="false">Not yet checked</button>
       <button type="button" class="chip" data-f="lean_statement" aria-pressed="false">In Lean</button>
     </div>
     <p class="count" id="count" aria-live="polite">{{ results | length }} entries</p>
@@ -34,7 +33,7 @@
       {% for r in results %}{{ row(r, root) }}{% endfor %}
     </ol>
     <p class="empty" id="empty" hidden>Nothing matches. Clear the search or the filters above.</p>
-    <p class="legend">Status marks: <b>AI</b> AI output attached · <b>Checked</b> checked for correctness by a named person · <b>Lean stmt / proof</b> formalised in Lean · <b>Writing</b> covered by an original paper or an exposition.</p>
+    <p class="legend">Status marks: <b>AI</b> AI output attached · <b>Lean stmt / proof</b> formalised in Lean · <b>Writing</b> covered by an original paper or an exposition.</p>
   </div>
 </section>
 <script type="application/json" id="index-data">{{ index_json }}</script>

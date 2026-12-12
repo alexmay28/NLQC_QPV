@@ -12,7 +12,9 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 RESULT_ID = re.compile(r"^R-\d{3,}$")
-STATUS_KEYS = ["human_checked", "lean_statement", "lean_proof"]
+STATUS_KEYS = ["lean_statement", "lean_proof"]
+# Status keys used by earlier versions of the site. Still accepted in files, but ignored.
+RETIRED_STATUS_KEYS = {"human_checked", "literature_checked"}
 KINDS = {"result", "open-question"}
 
 
@@ -138,7 +140,7 @@ def check(data):
                 errs.append(f"{where}: link to unknown result {k}")
         st = r.get("status") or {}
         for k in st:
-            if k not in STATUS_KEYS:
+            if k not in STATUS_KEYS and k not in RETIRED_STATUS_KEYS:
                 errs.append(f"{where}: unknown status '{k}' (allowed: {', '.join(STATUS_KEYS)})")
         for k in STATUS_KEYS:
             v = st.get(k)

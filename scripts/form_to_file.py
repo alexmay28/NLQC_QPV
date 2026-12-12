@@ -27,7 +27,6 @@ import yaml  # noqa: E402
 
 NO_RESPONSE = "_No response_"
 STATUS_MAP = {
-    "Checked for correctness": "human_checked",
     "Lean: statement formalised": "lean_statement",
     "Lean: proof formalised": "lean_proof",
 }
@@ -305,12 +304,12 @@ def handle_paper(f, issue, data, notes):
 
 def handle_status(f, issue, data, notes):
     rid = norm_rid(need(f, "Result ID"))
-    which = need(f, "Which check?")
+    which = f.get("What was formalised?") or need(f, "Which check?")
     key = STATUS_MAP.get(which)
     if not key:
-        raise FormError(f"Unknown check “{which}”.")
+        raise FormError(f"Unknown option “{which}”. Only Lean formalisations are recorded with this form.")
     p, meta, body = read_result(rid)
-    entry = {"by": need(f, "Checked by"), "date": issue["date"]}
+    entry = {"by": f.get("Formalised by") or need(f, "Checked by"), "date": issue["date"]}
     if f.get("Link"):
         entry["url"] = f["Link"].strip()
     if f.get("Note"):

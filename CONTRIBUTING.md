@@ -11,7 +11,7 @@ have one, email a moderator (listed on the site's About page) and they will subm
 | Attach an AI output (to an existing or a new result) | **Attach an AI output** |
 | Link human writing that covers a result | **Add an exposition** |
 | Add a paper to the bibliography | **Add a paper** |
-| Record that I checked a result, or formalised it in Lean | **Record a check** |
+| Record that I formalised a result in Lean | **Record a Lean formalisation** |
 
 Every result page also has buttons that open these forms with the result's ID filled in.
 
@@ -33,7 +33,6 @@ tags: [f-route, nlqc]   # keys from tags.yaml
 papers: [bluhm2022]     # keys from papers.yaml: the papers that establish it
 added: 2026-12-11
 status:
-  human_checked: {by: "Name", date: 2026-12-11, note: "optional"}
   lean_statement: {by: "Name", date: 2026-12-11, url: "link to the Lean declaration"}
   lean_proof: null
 expositions:

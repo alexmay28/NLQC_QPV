@@ -21,5 +21,6 @@ value. The duplication worth avoiding is two people racing to write the same pap
 **AI outputs are posted unedited.** They carry the prompter's name as credit for asking the question.
 Corrections, explanations and judgements go in expositions and in named checks.
 
-**Checks carry a name.** “Checked for correctness” always shows who checked and when. Moderators check that new
-submissions are not already known in the literature, but do not certify mathematics.
+**Expositions are what vouch for a result.** A result with an exposition has been read, understood and
+written up by named people. Moderators check that new submissions are not already known in the
+literature, but do not certify mathematics.

@@ -33,7 +33,7 @@
                 {% if s.entry %}{{ s.entry.by }}, {{ s.entry.date | date }}{% if s.entry.url %} · <a href="{{ s.entry.url }}">link</a>{% endif %}{% if s.entry.note %}<br><span class="muted">{{ s.entry.note }}</span>{% endif %}
                 {% elif s.key == 'ai_output' and s.on %}{{ r.ai | length }} attached below
                 {% elif s.key == 'has_writing' and s.on %}{{ r.papers | length }} paper{{ 's' if r.papers|length != 1 }}{% if r.expositions %}, {{ r.expositions | length }} exposition{{ 's' if r.expositions|length != 1 }}{% endif %}
-                {% elif not s.on and s.key not in ('ai_output', 'has_writing') %}<a href="{{ form }}status.yml&result={{ r.id }}">Record a check</a>{% endif %}
+                {% elif not s.on and s.key not in ('ai_output', 'has_writing') %}<a href="{{ form }}status.yml&result={{ r.id }}">Record a formalisation</a>{% endif %}
               </td>
             </tr>
           {% endfor %}

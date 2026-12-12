@@ -25,9 +25,9 @@
     <h2 class="side">Status marks</h2>
     <div class="body">
       <dl class="defs">
-        {% for k, s, l in status_labels %}<div><dt>{{ s }}</dt><dd>{{ l }}.{% if k == 'human_checked' %} Always shows who checked and when.{% endif %}{% if k == 'has_writing' %} Use the “Needs an exposition” filter on the results page to find results with neither.{% endif %}</dd></div>{% endfor %}
+        {% for k, s, l in status_labels %}<div><dt>{{ s }}</dt><dd>{{ l }}.{% if k in ('lean_statement', 'lean_proof') %} Shows who formalised it, when, and a link to the code.{% endif %}{% if k == 'has_writing' %} Use the “Needs an exposition” filter on the results page to find results with neither.{% endif %}</dd></div>{% endfor %}
       </dl>
-      <p class="small muted">Moderators merge submissions after checking they are in scope, not already known in the literature, and described accurately. Moderators do not certify that the mathematics is correct: that is what the named “Checked” mark is for.</p>
+      <p class="small muted">Moderators merge submissions after checking they are in scope, not already known in the literature, and described accurately. Moderators do not certify that the mathematics is correct: an exposition, written and signed by people, is what vouches for a result.</p>
     </div>
   </div>
 </div>
@@ -43,7 +43,7 @@
         <li><a href="{{ f }}add-ai-output.yml">Attach an AI output</a><span>Unedited output, prompter, model, date.</span></li>
         <li><a href="{{ f }}add-exposition.yml">Add an exposition</a><span>A link to human writing that covers a result.</span></li>
         <li><a href="{{ f }}add-paper.yml">Add a paper</a><span>arXiv ID or DOI; details are filled in automatically.</span></li>
-        <li><a href="{{ f }}status.yml">Record a check</a><span>Correctness or Lean, with your name.</span></li>
+        <li><a href="{{ f }}status.yml">Record a Lean formalisation</a><span>Statement or proof, with your name and a link.</span></li>
       </ul>
       <p class="small muted">People comfortable with git can also edit files directly and open a pull request. Questions: ask the <a href="about.html#moderators">moderators</a>.</p>
     </div>

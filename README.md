@@ -5,7 +5,7 @@ computation (NLQC). Each entry is a **result** or an **open question**. Attached
 
 - **human writing**: the original papers and any expositions;
 - **unedited AI outputs**, with the prompter, model and date;
-- **checks** with a named person and date: correctness, Lean statement, Lean proof;
+- **Lean formalisations** (statement and proof) with a named person, date and link;
 - **“working on this” notices**, so people can see who is doing what.
 
 The site is generated from this repository and hosted free on GitHub Pages. Nothing else is needed:
@@ -66,13 +66,11 @@ Leave out `--demo` to build only the real data (what the live site shows).
 - A form pull request comes with a moderator checklist and any notes from the conversion (unknown
   topics, papers whose details could not be fetched). Check it is in scope, not already known in the
   literature (searching arXiv and asking around is the moderators' job, not the submitter's), described
-  accurately, and that names and links are right. Moderators do not certify mathematics; the named “Checked” mark does.
+  accurately, and that names and links are right. Moderators do not certify mathematics; expositions do.
 - Two new results submitted at the same time can both get the next free ID. If the second pull
   request then conflicts, rename its file and `id:` to the next number before merging.
-- Every result drafted during the import is marked `draft: true`. Remove that line once someone has
-  read the page against the papers.
-- Whether a peer-reviewed paper should count as “Checked for correctness” is a community decision.
-  The prototype leaves those checks empty until someone records them.
+- The ten results created during the import were drafted by an AI (Claude) from the awesome list's
+  one-line summaries. Moderators should read them against the papers and correct them as needed.
 - The `examples/` folder holds demo-only data (R-900 and sample notices). It is never on the live
   site; delete it once people know how the site works.
 

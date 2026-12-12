@@ -28,7 +28,6 @@ HERE = Path(__file__).resolve().parent
 STATUS_LABELS = [
     # key, short label, long label
     ("ai_output", "AI", "AI output attached"),
-    ("human_checked", "Checked", "Checked for correctness by a human"),
     ("lean_statement", "Lean stmt", "Statement formalised in Lean"),
     ("lean_proof", "Lean proof", "Proof formalised in Lean"),
     ("has_writing", "Writing", "Has human writing (original paper or exposition)"),
@@ -91,7 +90,6 @@ def enrich(data):
         r["kind"] = r.get("kind", "result")
         flags = {
             "ai_output": bool(r["ai"]),
-            "human_checked": bool(st.get("human_checked")),
             "lean_statement": bool(st.get("lean_statement")),
             "lean_proof": bool(st.get("lean_proof")),
             "has_writing": bool(r["papers"] or r["expositions"]),
@@ -120,7 +118,6 @@ def search_index(data):
             "tags": r["tags"],
             "flags": r["flags"],
             "notices": len(r["active_notices"]),
-            "draft": bool(r.get("draft")),
             "example": bool(r.get("example")),
             "text": (r["title"] + " " + " ".join(r["tags"]) + " " + " ".join(r["papers"]) + " " + plain).lower(),
         })
