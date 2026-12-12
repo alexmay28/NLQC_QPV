@@ -1,6 +1,6 @@
-name: Record a check
-description: Record that you checked a result for correctness, or formalised it in Lean.
-title: "Check: "
+name: Record a Lean formalisation
+description: Record that a result's statement or proof has been formalised in Lean.
+title: "Lean: "
 labels: ["submission", "submission:status"]
 body:
   - type: input
@@ -13,9 +13,8 @@ body:
   - type: dropdown
     id: check
     attributes:
-      label: Which check?
+      label: What was formalised?
       options:
-        - Checked for correctness
         - "Lean: statement formalised"
         - "Lean: proof formalised"
     validations:
@@ -23,17 +22,19 @@ body:
   - type: input
     id: by
     attributes:
-      label: Checked by
-      description: Your name as it should appear on the site.
+      label: Formalised by
+      description: Name(s) as they should appear on the site.
     validations:
       required: true
   - type: input
     id: url
     attributes:
       label: Link
-      description: Optional. Lean code, notes, or a related discussion. For Lean checks, link the exact declaration.
+      description: The exact Lean declaration (e.g. a GitHub link to the line), so others can check the statement matches.
+    validations:
+      required: true
   - type: textarea
     id: note
     attributes:
       label: Note
-      description: Optional. What you checked and anything you found.
+      description: Optional. Library used (e.g. Physlib's QuantumInfo), anything left as sorry, differences from the informal statement.
