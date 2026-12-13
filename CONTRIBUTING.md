@@ -33,7 +33,8 @@ kind: result            # or open-question
 # outcome: disproven      # or proven
 # outcome_note: "Counterexample in [@somepaper2027]; see also [R-012](R-012)."
 tags: [f-route, nlqc]   # topics from tags.yaml: key, label or alias; capitals don't matter
-papers: [bluhm2022]     # keys from papers.yaml: the papers that establish it
+papers: [bluhm2022]     # keys from papers.yaml: the papers that establish it (for an open question: that settle it)
+related: [asadi2024]    # optional: key follow-ups, partial progress, papers that raise the question
 added: 2026-12-11
 status:
   lean_statement: {by: "Name", date: 2026-12-11, url: "link to the Lean declaration"}
@@ -41,7 +42,8 @@ status:
 expositions:
   - {title: "Lecture notes", authors: "A. Person", url: "https://…", date: 2026-12-01}
 ---
-The statement in Markdown. Maths like $\Omega(n)$ works. Cite papers as [@bluhm2022] and link
+The statement in Markdown. Maths like $\Omega(n)$ works. Papers that make progress without settling
+the result or question go under `related`, not `papers`. Cite papers as [@bluhm2022] and link
 other results as [R-002](R-002).
 ```
 

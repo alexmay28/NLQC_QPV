@@ -234,7 +234,10 @@ def handle_result(f, issue, data, notes):
     tags, unknown = map_tags(f.get("Topics", ""), data["tags"], data["tag_aliases"])
     if unknown:
         notes.append("Unknown topics left out: " + ", ".join(unknown) + ". A moderator can add them to tags.yaml (as a topic or as an alias of one).")
-    keys, new = add_papers(split_list(f.get("Related papers", "")), data["papers"], notes)
+    keys, new = add_papers(split_list(f.get("Papers that establish it", "")), data["papers"], notes)
+    rel, new_rel = add_papers(split_list(f.get("Related papers", "")), data["papers"], notes)
+    rel = [k for k in rel if k not in keys]
+    new = new + [k for k in new_rel if k not in new]
     rid = D.next_result_id(data["results"])
     meta = {
         "id": rid, "title": title, "kind": kind, "tags": tags, "papers": keys,
@@ -242,6 +245,8 @@ def handle_result(f, issue, data, notes):
         "submitted_in": issue["url"],
         "status": {k: None for k in D.STATUS_KEYS}, "expositions": [],
     }
+    if rel:
+        meta["related"] = rel
     write_result(result_path(rid), meta, statement)
     return f"Add {rid}: {title}", f"Adds result **{rid}**: {title}." + (f" Adds papers: {', '.join(new)}." if new else "")
 
@@ -338,9 +343,21 @@ def handle_paper(f, issue, data, notes):
         p, meta, body = read_result(rid)
         if key not in (meta.get("papers") or []):
             meta["papers"] = (meta.get("papers") or []) + [key]
+            meta["related"] = [k for k in (meta.get("related") or []) if k != key]
+            if not meta["related"]:
+                meta.pop("related")
+            write_result(p, meta, body)
+    rel_ids = [norm_rid(x) for x in split_list(f.get("Results it relates to", "")) if norm_rid(x) not in rids]
+    for rid in rel_ids:
+        p, meta, body = read_result(rid)
+        if key not in (meta.get("related") or []) and key not in (meta.get("papers") or []):
+            meta["related"] = (meta.get("related") or []) + [key]
             write_result(p, meta, body)
     title = data["papers"][key]["title"]
-    return f"Paper: {title}", f"Adds **{key}**: {title}." + (f" Links it to {', '.join(rids)}." if rids else "")
+    msg = f"Adds **{key}**: {title}."
+    if rids: msg += f" Establishes {', '.join(rids)}."
+    if rel_ids: msg += f" Related to {', '.join(rel_ids)}."
+    return f"Paper: {title}", msg
 
 
 def handle_prove2me(f, issue, data, notes):

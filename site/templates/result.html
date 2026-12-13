@@ -90,10 +90,10 @@
 
   <section class="band">
     <div class="wrap"><div class="split">
-      <h2 class="side">Human writing</h2>
+      <h2 class="side">Papers</h2>
       <div class="body">
         {% if r.papers %}
-        <h3>Original papers</h3>
+        <h3>Establishing papers</h3>
         <ul class="papers">
           {% for k in r.papers %}{% set p = papers[k] %}
           <li><a href="{{ root }}papers.html#{{ k }}">{{ p.title }}</a> <span class="muted">— {{ p.authors | join(', ') }} ({{ p.year }})</span>
@@ -109,7 +109,17 @@
           {% endfor %}
         </ul>
         {% endif %}
-        {% if not r.papers and not r.expositions %}<p class="hotline">No human writing covers this yet.</p>{% endif %}
+        {% if not r.papers and not r.expositions %}<p class="hotline">{{ 'Nothing settles this question yet.' if r.kind == 'open-question' and r.outcome == 'open' else 'No human writing covers this yet.' }}</p>{% endif %}
+        {% if r.related %}
+        <h3>Related papers</h3>
+        <p class="small muted">{{ 'Work that raises this question or makes progress on it.' if r.kind == 'open-question' else 'Key follow-ups and related work.' }}</p>
+        <ul class="papers">
+          {% for k in r.related %}{% set p = papers[k] %}
+          <li><a href="{{ root }}papers.html#{{ k }}">{{ p.title }}</a> <span class="muted">— {{ p.authors | join(', ') }} ({{ p.year }})</span>
+            <div class="small">{{ p.summary_html }}</div></li>
+          {% endfor %}
+        </ul>
+        {% endif %}
         <p class="actions"><a class="btn ghost" href="{{ form }}add-exposition.yml&result={{ r.id }}">Add an exposition</a></p>
       </div>
     </div>

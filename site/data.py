@@ -202,6 +202,15 @@ def check(data):
         for k in r.get("papers", []) or []:
             if k not in papers:
                 errs.append(f"{where}: unknown paper key '{k}' (add it to papers.yaml)")
+        rel = r.get("related", []) or []
+        if not isinstance(rel, list):
+            errs.append(f"{where}: related should be a list of paper keys")
+            rel = []
+        for k in rel:
+            if k not in papers:
+                errs.append(f"{where}: unknown related paper key '{k}' (add it to papers.yaml)")
+            elif k in (r.get("papers") or []):
+                errs.append(f"{where}: '{k}' is listed both as establishing and as related; keep one")
         for k in re.findall(r"\[@([a-z0-9-]+)\]", r["_body"]):
             if k not in papers:
                 errs.append(f"{where}: citation [@{k}] is not in papers.yaml")

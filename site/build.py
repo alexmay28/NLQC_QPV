@@ -123,8 +123,11 @@ def enrich(data):
         notices_by_result.setdefault(n.get("result"), []).append(n)
     cited_by = {}
     for rid, r in results.items():
-        for k in r.get("papers") or []:
-            cited_by.setdefault(k, []).append(rid)
+        # papers that establish the result, and papers cited in its text (e.g. partial progress)
+        for k in (list(r.get("papers") or []) + list(r.get("related") or [])
+                  + re.findall(r"\[@([a-z0-9-]+)\]", r.get("_body") or "")):
+            if rid not in cited_by.setdefault(k, []):
+                cited_by[k].append(rid)
     for rid, r in results.items():
         st = dict(r.get("status") or {})
         r["ai"] = sorted(ai_by_result.get(rid, []), key=lambda a: str(a.get("date")))
@@ -132,6 +135,7 @@ def enrich(data):
         r["expositions"] = r.get("expositions") or []
         r["papers"] = r.get("papers") or []
         r["tags"] = r.get("tags") or []
+        r["related"] = r.get("related") or []
         r["prove2me"] = [dict(m, title=m.get("title") or prove2me_title(str(m["url"])),
                               kind=D.prove2me_kind(m["url"]) or m.get("kind") or "mission")
                          for m in (r.get("prove2me") or []) if isinstance(m, dict) and m.get("url")]
@@ -146,6 +150,8 @@ def enrich(data):
             "prove2me": bool(r["prove2me"]),
             "has_writing": bool(r["papers"] or r["expositions"]),
         }
+        # an unsettled open question has nothing to expound yet
+        flags["needs_writing"] = not flags["has_writing"] and r["outcome"] in (None, "proven", "disproven")
         r["flags"] = flags
         r["status_rows"] = [
             {"key": k, "short": s, "label": l, "on": flags[k], "entry": st.get(k)} for k, s, l in STATUS_LABELS
@@ -176,7 +182,7 @@ def search_index(data):
             "flags": r["flags"],
             "notices": len(r["active_notices"]),
             "example": bool(r.get("example")),
-            "text": (r["title"] + " " + (r["outcome"] or "") + " " + " ".join(str(a.get("hexagon") or "") for a in r["ai"]) + " " + " ".join(r["tags"]) + " " + " ".join(tag_words.get(t, "") for t in r["tags"]) + " " + " ".join(r["papers"]) + " " + " ".join(m["title"] for m in r["prove2me"]) + (" prove2me" if r["prove2me"] else "") + " " + plain).lower(),
+            "text": (r["title"] + " " + (r["outcome"] or "") + " " + " ".join(str(a.get("hexagon") or "") for a in r["ai"]) + " " + " ".join(r["tags"]) + " " + " ".join(tag_words.get(t, "") for t in r["tags"]) + " " + " ".join(r["papers"]) + " " + " ".join(r["related"]) + " " + " ".join(m["title"] for m in r["prove2me"]) + (" prove2me" if r["prove2me"] else "") + " " + plain).lower(),
         })
     return rows
 
