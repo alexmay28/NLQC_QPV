@@ -27,3 +27,8 @@ body:
     attributes:
       label: Results it establishes
       description: Optional. Result IDs this paper proves or covers, separated by commas.
+  - type: input
+    id: related
+    attributes:
+      label: Results it relates to
+      description: Optional. Result IDs for which this paper is a key follow-up, makes progress, or raises the question, separated by commas.
