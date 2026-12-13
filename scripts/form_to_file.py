@@ -345,26 +345,31 @@ def handle_paper(f, issue, data, notes):
 
 def handle_prove2me(f, issue, data, notes):
     rid = norm_rid(need(f, "Result ID"))
-    url = need(f, "Prove2Me mission link").split("?")[0].split("#")[0].strip()
-    if not D.PROVE2ME_MISSION.match(url):
-        raise FormError(f"“{url}” is not a Prove2Me mission page (they look like https://prove2.me/missions/Mission_Name).")
+    raw = f.get("Prove2Me link") or f.get("Prove2Me mission link") or ""
+    if not raw.strip():
+        raise FormError("Please give the Prove2Me mission or campaign link.")
+    url = raw.split("?")[0].split("#")[0].strip()
+    kind = D.prove2me_kind(url)
+    if not kind:
+        raise FormError(f"“{url}” is not a Prove2Me mission or campaign page (they look like "
+                        "https://prove2.me/missions/Mission_Name or https://prove2.me/campaigns/name).")
     p, meta, body = read_result(rid)
-    missions = meta.get("prove2me") or []
-    if any(str(m.get("url", "")).rstrip("/") == url.rstrip("/") for m in missions):
-        raise FormError(f"{rid} already links this mission.")
-    entry = {"url": url, "by": (f.get("Your name") or "").strip() or issue["user"], "date": issue["date"]}
+    links = meta.get("prove2me") or []
+    if any(str(m.get("url", "")).rstrip("/") == url.rstrip("/") for m in links):
+        raise FormError(f"{rid} already links this {kind}.")
+    entry = {"kind": kind, "url": url, "by": (f.get("Your name") or "").strip() or issue["user"], "date": issue["date"]}
     if f.get("Note"):
         entry["note"] = re.sub(r"\s+", " ", f["Note"]).strip()
     entry["source"] = issue["url"]
-    missions.append(entry)
-    meta["prove2me"] = missions
+    links.append(entry)
+    meta["prove2me"] = links
     write_result(p, meta, body)
-    name = url.rstrip("/").rsplit("/", 1)[-1].replace("_", " ")
-    return f"{rid}: Prove2Me mission {name}", f"Links the Prove2Me mission [{name}]({url}) to **{rid}**."
+    name = url.rstrip("/").rsplit("/", 1)[-1].replace("_", " ").replace("-", " ")
+    return f"{rid}: Prove2Me {kind} {name}", f"Links the Prove2Me {kind} [{name}]({url}) to **{rid}**."
 
 
 def handle_status(f, issue, data, notes):
-    if f.get("Prove2Me mission link"):
+    if f.get("Prove2Me link") or f.get("Prove2Me mission link"):
         return handle_prove2me(f, issue, data, notes)
     rid = norm_rid(need(f, "Result ID"))
     which = f.get("What was formalised?") or need(f, "Which check?")

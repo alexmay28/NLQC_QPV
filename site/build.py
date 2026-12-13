@@ -31,7 +31,7 @@ STATUS_LABELS = [
     ("ai_output", "AI", "AI output attached"),
     ("lean_statement", "Lean stmt", "Statement formalised in Lean"),
     ("lean_proof", "Lean proof", "Proof formalised in Lean"),
-    ("prove2me", "P2M", "Prove2Me mission linked"),
+    ("prove2me", "P2M", "Prove2Me linked"),
     ("has_writing", "Writing", "Has human writing (original paper or exposition)"),
 ]
 
@@ -101,10 +101,15 @@ def updated_at(rid, r, changed):
     return max(times, key=lambda t: t.astimezone(dt.timezone.utc)) if times else None
 
 
-def mission_title(url):
-    """Readable name from a mission URL: .../missions/Weak_Goldbach_Conjecture -> Weak Goldbach Conjecture."""
+def prove2me_title(url):
+    """Readable name from a Prove2Me URL: .../missions/Weak_Goldbach_Conjecture -> Weak Goldbach Conjecture,
+    .../campaigns/perfect-cds-exponent -> Perfect cds exponent."""
     from urllib.parse import unquote
-    return unquote(url.rstrip("/").rsplit("/", 1)[-1]).replace("_", " ")
+    name = unquote(url.rstrip("/").rsplit("/", 1)[-1])
+    if D.prove2me_kind(url) == "campaign":
+        name = name.replace("-", " ")
+        return name[:1].upper() + name[1:]
+    return name.replace("_", " ")
 
 
 def enrich(data):
@@ -127,8 +132,11 @@ def enrich(data):
         r["expositions"] = r.get("expositions") or []
         r["papers"] = r.get("papers") or []
         r["tags"] = r.get("tags") or []
-        r["prove2me"] = [dict(m, title=m.get("title") or mission_title(str(m["url"])))
+        r["prove2me"] = [dict(m, title=m.get("title") or prove2me_title(str(m["url"])),
+                              kind=D.prove2me_kind(m["url"]) or m.get("kind") or "mission")
                          for m in (r.get("prove2me") or []) if isinstance(m, dict) and m.get("url")]
+        # campaigns first, then missions, each in the order linked
+        r["prove2me"].sort(key=lambda m: m["kind"] != "campaign")
         r["kind"] = r.get("kind", "result")
         r["outcome"] = (r.get("outcome") or "open") if r["kind"] == "open-question" else None
         flags = {

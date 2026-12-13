@@ -28,14 +28,14 @@
       <button type="button" class="chip" data-f="!has_writing" aria-pressed="false">Needs an exposition</button>
       <button type="button" class="chip" data-f="ai_output" aria-pressed="false">Has AI output</button>
       <button type="button" class="chip" data-f="lean_statement" aria-pressed="false">In Lean</button>
-      <button type="button" class="chip" data-f="prove2me" aria-pressed="false">Has a Prove2Me mission</button>
+      <button type="button" class="chip" data-f="prove2me" aria-pressed="false">Linked to Prove2Me</button>
     </div>
     <p class="count" id="count" aria-live="polite">{{ results | length }} entries</p>
     <ol class="rows" id="rows">
       {% for r in results %}{{ row(r, root) }}{% endfor %}
     </ol>
     <p class="empty" id="empty" hidden>Nothing matches. Clear the search or the filters above.</p>
-    <p class="legend">Status marks: <b>AI</b> AI output attached · <b>Lean stmt / proof</b> formalised in Lean · <b>P2M</b> linked to a Prove2Me mission · <b>Writing</b> covered by an original paper or an exposition.</p>
+    <p class="legend">Status marks: <b>AI</b> AI output attached · <b>Lean stmt / proof</b> formalised in Lean · <b>P2M</b> linked to a Prove2Me mission or campaign · <b>Writing</b> covered by an original paper or an exposition.</p>
   </div>
 </section>
 <script type="application/json" id="index-data">{{ index_json }}</script>

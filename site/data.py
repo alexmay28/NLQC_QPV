@@ -14,8 +14,16 @@ ROOT = Path(__file__).resolve().parent.parent
 RESULT_ID = re.compile(r"^R-\d{3,}$")
 HEXAGON_ID = re.compile(r"^\d{4}\.\d{4,5}(v\d+)?$")
 HEXAGON_URL = "https://hexagonmath.org/"
-# A Prove2Me mission page, e.g. https://prove2.me/missions/Weak_Goldbach_Conjecture
-PROVE2ME_MISSION = re.compile(r"^https://(?:beta\.)?prove2\.me/missions/[^\s?#/]+/?$")
+# A Prove2Me mission or campaign page, e.g. https://prove2.me/missions/Weak_Goldbach_Conjecture
+# or https://prove2.me/campaigns/perfect-cds-exponent
+PROVE2ME_LINK = re.compile(r"^https://(?:beta\.)?prove2\.me/(missions|campaigns)/[^\s?#/]+/?$")
+PROVE2ME_KINDS = {"missions": "mission", "campaigns": "campaign"}
+
+
+def prove2me_kind(url):
+    """'mission' or 'campaign' for a Prove2Me link, else None."""
+    m = PROVE2ME_LINK.match(str(url or ""))
+    return PROVE2ME_KINDS[m.group(1)] if m else None
 STATUS_KEYS = ["lean_statement", "lean_proof"]
 # Status keys used by earlier versions of the site. Still accepted in files, but ignored.
 RETIRED_STATUS_KEYS = {"human_checked", "literature_checked"}
@@ -217,20 +225,23 @@ def check(data):
                     errs.append(f"{where}: status '{k}' has a bad date (use YYYY-MM-DD)")
         p2m = r.get("prove2me") or []
         if not isinstance(p2m, list):
-            errs.append(f"{where}: prove2me should be a list of missions (each with a url)")
+            errs.append(f"{where}: prove2me should be a list of links (each with a url)")
             p2m = []
         for i, m in enumerate(p2m):
             url = m.get("url") if isinstance(m, dict) else None
             if not url:
-                errs.append(f"{where}: Prove2Me mission #{i + 1} is missing 'url'")
-            elif not PROVE2ME_MISSION.match(str(url)):
-                errs.append(f"{where}: Prove2Me mission #{i + 1} should link a mission page like "
-                            f"https://prove2.me/missions/Mission_Name (got {url!r})")
+                errs.append(f"{where}: Prove2Me link #{i + 1} is missing 'url'")
+            elif not prove2me_kind(url):
+                errs.append(f"{where}: Prove2Me link #{i + 1} should be a mission or campaign page, like "
+                            f"https://prove2.me/missions/Mission_Name or https://prove2.me/campaigns/name (got {url!r})")
+            elif m.get("kind") and m["kind"] != prove2me_kind(url):
+                errs.append(f"{where}: Prove2Me link #{i + 1} says kind '{m['kind']}' but the link is a "
+                            f"{prove2me_kind(url)} page")
             if isinstance(m, dict) and m.get("date"):
                 try:
                     as_date(m["date"])
                 except ValueError:
-                    errs.append(f"{where}: Prove2Me mission #{i + 1} has a bad date (use YYYY-MM-DD)")
+                    errs.append(f"{where}: Prove2Me link #{i + 1} has a bad date (use YYYY-MM-DD)")
         for i, e in enumerate(r.get("expositions", []) or []):
             for f in ("title", "authors", "url"):
                 if not e.get(f):
