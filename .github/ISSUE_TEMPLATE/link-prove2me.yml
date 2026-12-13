@@ -1,5 +1,5 @@
-name: Link a Prove2Me mission
-description: Link a mission on prove2.me that formalises a result or works on an open question.
+name: Link to Prove2Me
+description: Link a Prove2Me mission or campaign that formalises a result or works on an open question.
 title: "Prove2Me: "
 labels: ["submission", "submission:status"]
 body:
@@ -7,15 +7,15 @@ body:
     id: result
     attributes:
       label: Result ID
-      placeholder: R-007
+      placeholder: R-047
     validations:
       required: true
   - type: input
-    id: mission
+    id: link
     attributes:
-      label: Prove2Me mission link
-      description: The mission's page on Prove2Me.
-      placeholder: https://prove2.me/missions/Mission_Name
+      label: Prove2Me link
+      description: A mission page (prove2.me/missions/...) or a campaign page (prove2.me/campaigns/...). Link a mission when its goal theorem is the result, and a campaign when the result is one point on a bound that people keep improving.
+      placeholder: https://prove2.me/campaigns/perfect-cds-exponent
     validations:
       required: true
   - type: input
@@ -27,4 +27,4 @@ body:
     id: note
     attributes:
       label: Note
-      description: Optional. For example, which part of the result the mission covers, or how its statement differs from ours.
+      description: Optional. For example, which part of the result it covers, or how its statement differs from ours.
