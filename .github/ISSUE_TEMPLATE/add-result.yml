@@ -29,9 +29,14 @@ body:
   - type: input
     id: papers
     attributes:
-      label: Related papers
-      description: Optional. Paper keys from the Papers page, arXiv IDs or DOIs, separated by commas. Unknown ones are added automatically.
+      label: Papers that establish it
+      description: Optional. Papers that prove the result, or that settle the open question. Paper keys from the Papers page, arXiv IDs or DOIs, separated by commas. Unknown ones are added automatically.
       placeholder: bluhm2022, 2402.18647
+  - type: input
+    id: related
+    attributes:
+      label: Related papers
+      description: Optional. Key follow-ups, papers that make progress without settling it, or papers that raise the question. Same format as above.
   - type: input
     id: tags
     attributes:
