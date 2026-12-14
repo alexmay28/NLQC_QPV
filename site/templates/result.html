@@ -29,19 +29,40 @@
           {% for s in r.status_rows %}
             <tr class="{{ 'on' if s.on else 'off' }}">
               <td>{{ s.label }}</td>
-              <td>{{ 'Yes' if s.on else 'Not yet' }}</td>
+              <td>{% if s.key == 'lean' and s.on %}{{ 'Some parts formalised' if s.half else 'Complete formalisation' }}{% else %}{{ 'Yes' if s.on else 'Not yet' }}{% endif %}</td>
               <td>
                 {% if s.entry %}{{ s.entry.by }}, {{ s.entry.date | date }}{% if s.entry.url %} · <a href="{{ s.entry.url }}">{{ 'on Prove2Me' if 'prove2.me/' in s.entry.url else 'link' }}</a>{% endif %}{% if s.entry.note %}<br><span class="muted">{{ s.entry.note }}</span>{% endif %}
+                {% elif s.key == 'lean' and s.on %}{{ r.lean_items | length }} Lean result{{ 's' if r.lean_items|length != 1 }}, listed below
                 {% elif s.key == 'ai_output' and s.on %}{{ r.ai | length }} attached below
                 {% elif s.key == 'prove2me' and s.on %}{% set nc = r.prove2me | selectattr('kind', 'equalto', 'campaign') | list | length %}{% set nm = r.prove2me | length - nc %}{% if nc %}{{ nc }} campaign{{ 's' if nc != 1 }}{% endif %}{% if nc and nm %}, {% endif %}{% if nm %}{{ nm }} mission{{ 's' if nm != 1 }}{% endif %}, listed below
                 {% elif s.key == 'prove2me' %}<a href="{{ form }}link-prove2me.yml&result={{ r.id }}">Link to Prove2Me</a>
                 {% elif s.key == 'has_writing' and s.on %}{{ r.papers | length }} paper{{ 's' if r.papers|length != 1 }}{% if r.expositions %}, {{ r.expositions | length }} exposition{{ 's' if r.expositions|length != 1 }}{% endif %}
-                {% elif not s.on and s.key not in ('ai_output', 'has_writing') %}<a href="{{ form }}status.yml&result={{ r.id }}">Record a formalisation</a>{% endif %}
+                {% elif not s.on and s.key == 'lean' %}<a href="{{ form }}status.yml&result={{ r.id }}">Record a formalisation</a>{% endif %}
               </td>
             </tr>
           {% endfor %}
           </tbody>
         </table>
+      </div>
+    </div>
+  </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap"><div class="split">
+      <h2 class="side">Lean</h2>
+      <div class="body">
+        {% if r.lean_state == 'complete' %}<p><b>Complete formalisation.</b> The result as stated on this page is formalised and proved in Lean.</p>
+        {% elif r.lean_state == 'partial' %}<p><b>Some parts formalised.</b> The Lean results below cover part of this page's statement.</p>{% endif %}
+        {% for i in r.lean_items %}
+        <div class="ai">
+          <p class="ai-head"><b>{{ 'Proved in Lean' if i.proved else 'Statement only' }}</b> · {{ i.by }}{% if i.date %} · {{ i.date | date }}{% endif %}{% if i.review %} · <span class="muted">{{ i.review }}</span>{% endif %}</p>
+          {{ i.covers_html }}
+          <p class="small">{% if i.names %}<code>{{ i.names }}</code> · {% endif %}<a href="{{ i.url }}">Lean code</a></p>
+          {% if i.note %}<div class="small muted">{{ i.note_html }}</div>{% endif %}
+        </div>
+        {% else %}<p class="muted">Nothing formalised in Lean yet.</p>{% endfor %}
+        <p class="actions"><a class="btn ghost" href="{{ form }}status.yml&result={{ r.id }}">Record a Lean formalisation</a></p>
       </div>
     </div>
   </div>

@@ -29,8 +29,7 @@ HERE = Path(__file__).resolve().parent
 STATUS_LABELS = [
     # key, short label, long label
     ("ai_output", "AI", "AI output attached"),
-    ("lean_statement", "Lean stmt", "Statement formalised in Lean"),
-    ("lean_proof", "Lean proof", "Proof formalised in Lean"),
+    ("lean", "Lean", "Formalised in Lean"),
     ("prove2me", "P2M", "Prove2Me linked"),
     ("has_writing", "Writing", "Has human writing (original paper or exposition)"),
 ]
@@ -142,11 +141,13 @@ def enrich(data):
         # campaigns first, then missions, each in the order linked
         r["prove2me"].sort(key=lambda m: m["kind"] != "campaign")
         r["kind"] = r.get("kind", "result")
+        r["lean_items"] = sorted(D.lean_items(r), key=lambda i: not i.get("proved"))
+        r["lean_state"] = D.lean_state(r)
         r["outcome"] = (r.get("outcome") or "open") if r["kind"] == "open-question" else None
         flags = {
             "ai_output": bool(r["ai"]),
-            "lean_statement": bool(st.get("lean_statement")),
-            "lean_proof": bool(st.get("lean_proof")),
+            "lean": bool(r["lean_state"]),
+            "lean_complete": r["lean_state"] == "complete",
             "prove2me": bool(r["prove2me"]),
             "has_writing": bool(r["papers"] or r["expositions"]),
         }
@@ -154,7 +155,8 @@ def enrich(data):
         flags["needs_writing"] = not flags["has_writing"] and r["outcome"] in (None, "proven", "disproven")
         r["flags"] = flags
         r["status_rows"] = [
-            {"key": k, "short": s, "label": l, "on": flags[k], "entry": st.get(k)} for k, s, l in STATUS_LABELS
+            {"key": k, "short": s, "label": l, "on": flags[k], "entry": st.get(k),
+             "half": k == "lean" and r["lean_state"] == "partial"} for k, s, l in STATUS_LABELS
         ]
         r["active_notices"] = [n for n in r["notices"] if not n.get("inactive")]
     for k, p in papers.items():
@@ -182,7 +184,7 @@ def search_index(data):
             "flags": r["flags"],
             "notices": len(r["active_notices"]),
             "example": bool(r.get("example")),
-            "text": (r["title"] + " " + (r["outcome"] or "") + " " + " ".join(str(a.get("hexagon") or "") for a in r["ai"]) + " " + " ".join(r["tags"]) + " " + " ".join(tag_words.get(t, "") for t in r["tags"]) + " " + " ".join(r["papers"]) + " " + " ".join(r["related"]) + " " + " ".join(m["title"] for m in r["prove2me"]) + (" prove2me" if r["prove2me"] else "") + " " + plain).lower(),
+            "text": (r["title"] + " " + (r["outcome"] or "") + " " + " ".join(str(a.get("hexagon") or "") for a in r["ai"]) + " " + " ".join(r["tags"]) + " " + " ".join(tag_words.get(t, "") for t in r["tags"]) + " " + " ".join(r["papers"]) + " " + " ".join(r["related"]) + " " + " ".join(str(i.get("covers", "")) + " " + str(i.get("names", "")) for i in r["lean_items"]) + " " + " ".join(m["title"] for m in r["prove2me"]) + (" prove2me" if r["prove2me"] else "") + " " + plain).lower(),
         })
     return rows
 
@@ -220,6 +222,10 @@ def build(out, include_examples, notices_path):
             a["html"] = render_md(a["_body"], papers, "../", results)
     for p in papers.values():
         p["summary_html"] = render_md(p.get("summary", ""), papers, "", results)
+    for r in results.values():  # Lean items: Markdown with maths, rendered for result pages
+        for i in r.get("lean_items") or []:
+            i["covers_html"] = render_md(str(i.get("covers") or ""), papers, "../", results)
+            i["note_html"] = render_md(str(i.get("note") or ""), papers, "../", results) if i.get("note") else ""
 
     nav = dict(results=ordered)
     # Front page: most recently updated results first (last change to the result or its AI outputs,

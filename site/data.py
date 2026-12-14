@@ -27,6 +27,32 @@ def prove2me_kind(url):
 STATUS_KEYS = ["lean_statement", "lean_proof"]
 # Status keys used by earlier versions of the site. Still accepted in files, but ignored.
 RETIRED_STATUS_KEYS = {"human_checked", "literature_checked"}
+# Lean formalisations live in a `lean:` block: {complete: bool, items: [...]}. The older
+# status.lean_statement / status.lean_proof entries are still read, as one item each.
+LEAN_ITEM_KEYS = {"covers", "url", "names", "proved", "by", "date", "review", "note", "source"}
+
+
+def lean_items(r):
+    """All Lean items of a result, the legacy status entries included."""
+    lean = r.get("lean") or {}
+    items = [dict(i) for i in (lean.get("items") or []) if isinstance(i, dict)]
+    st = r.get("status") or {}
+    for k, proved in (("lean_statement", False), ("lean_proof", True)):
+        e = st.get(k)
+        if isinstance(e, dict):
+            items.append({"covers": e.get("note") or ("Proof" if proved else "Statement"), "url": e.get("url"),
+                          "proved": proved, "by": e.get("by"), "date": e.get("date"), "legacy": True})
+    return items
+
+
+def lean_state(r):
+    """'complete', 'partial' or None."""
+    items = lean_items(r)
+    if not items:
+        return None
+    if (r.get("lean") or {}).get("complete") and any(i.get("proved") for i in items):
+        return "complete"
+    return "partial"
 KINDS = {"result", "open-question"}
 # What became of an open question (conjecture). Only used with kind: open-question.
 OUTCOMES = {"open", "proven", "disproven"}
@@ -232,6 +258,41 @@ def check(data):
                     as_date(v["date"])
                 except ValueError:
                     errs.append(f"{where}: status '{k}' has a bad date (use YYYY-MM-DD)")
+        lean = r.get("lean")
+        if lean is not None:
+            if not isinstance(lean, dict):
+                errs.append(f"{where}: lean should be a block with 'items' (and optionally 'complete: true')")
+                lean = {}
+            for k in lean:
+                if k not in ("complete", "items"):
+                    errs.append(f"{where}: lean has an unknown field '{k}' (allowed: complete, items)")
+            items = lean.get("items") or []
+            if not isinstance(items, list):
+                errs.append(f"{where}: lean.items should be a list")
+                items = []
+            for i, it in enumerate(items):
+                w = f"{where}: Lean item #{i + 1}"
+                if not isinstance(it, dict):
+                    errs.append(f"{w} should be a block of fields"); continue
+                for k in it:
+                    if k not in LEAN_ITEM_KEYS:
+                        errs.append(f"{w} has an unknown field '{k}' (allowed: {', '.join(sorted(LEAN_ITEM_KEYS))})")
+                for k in ("covers", "url", "by", "date"):
+                    if not it.get(k):
+                        errs.append(f"{w} needs '{k}'")
+                if "proved" in it and not isinstance(it["proved"], bool):
+                    errs.append(f"{w}: 'proved' should be true or false")
+                if it.get("url") and not str(it["url"]).startswith(("https://", "http://")):
+                    errs.append(f"{w}: 'url' should be a web link")
+                if it.get("date"):
+                    try:
+                        as_date(it["date"])
+                    except ValueError:
+                        errs.append(f"{w} has a bad date (use YYYY-MM-DD)")
+            if lean.get("complete") not in (None, True, False):
+                errs.append(f"{where}: lean.complete should be true or false")
+            if lean.get("complete") and not any(i.get("proved") for i in lean_items(r)):
+                errs.append(f"{where}: lean.complete is set, but no Lean item is marked proved")
         p2m = r.get("prove2me") or []
         if not isinstance(p2m, list):
             errs.append(f"{where}: prove2me should be a list of links (each with a url)")

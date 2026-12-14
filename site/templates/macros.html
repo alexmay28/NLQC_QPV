@@ -5,7 +5,8 @@
 {% macro marks(r) -%}
 <ul class="marks" aria-label="Status">
   {% for s in r.status_rows %}
-  <li class="{{ 'on' if s.on else 'off' }}" title="{{ s.label }}: {{ 'yes' if s.on else 'not yet' }}"><span class="box" aria-hidden="true"></span>{{ s.short }}<span class="sr">: {{ 'yes' if s.on else 'not yet' }}</span></li>
+  {% set word = 'some parts' if s.half else ('yes' if s.on else 'not yet') %}
+  <li class="{{ 'half' if s.half else ('on' if s.on else 'off') }}" title="{{ s.label }}: {{ word }}"><span class="box" aria-hidden="true"></span>{{ s.short }}<span class="sr">: {{ word }}</span></li>
   {% endfor %}
 </ul>
 {%- endmacro %}

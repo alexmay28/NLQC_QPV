@@ -389,24 +389,54 @@ def handle_status(f, issue, data, notes):
     if f.get("Prove2Me link") or f.get("Prove2Me mission link"):
         return handle_prove2me(f, issue, data, notes)
     rid = norm_rid(need(f, "Result ID"))
-    which = f.get("What was formalised?") or need(f, "Which check?")
-    key = STATUS_MAP.get(which)
-    if not key:
-        raise FormError(f"Unknown option “{which}”. Only Lean formalisations are recorded with this form.")
     p, meta, body = read_result(rid)
-    entry = {"by": f.get("Formalised by") or need(f, "Checked by"), "date": issue["date"]}
-    if f.get("Link"):
-        entry["url"] = f["Link"].strip()
-    if f.get("Note"):
-        entry["note"] = re.sub(r"\s+", " ", f["Note"]).strip()
-    entry["source"] = issue["url"]
-    st = meta.get("status") or {}
-    if st.get(key):
-        notes.append(f"Replaces the earlier entry by {st[key].get('by')} ({st[key].get('date')}).")
-    st[key] = entry
-    meta["status"] = st
+    by = (f.get("Formalised by") or "").strip()
+    url = (f.get("Link") or "").strip()
+    completes = bool(re.search(r"-\s*\[[xX]\]", f.get("Complete?", "")))
+    if f.get("What was formalised?"):  # the older form
+        proved = "proof" in f["What was formalised?"].lower()
+        covers = re.sub(r"\s+", " ", f.get("Note") or "").strip() or ("Proof" if proved else "Statement")
+        note = ""
+    else:
+        proved = (f.get("Proved?") or "").lower().startswith("proved")
+        covers = re.sub(r"\s+", " ", f.get("What it covers") or "").strip()
+        note = re.sub(r"\s+", " ", f.get("Note") or "").strip()
+    lean = meta.get("lean") or {}
+    items = lean.get("items") or []
+    added = None
+    if url:
+        if not url.startswith(("https://", "http://")):
+            raise FormError("The link should be a web address, ideally a permalink to the Lean declaration.")
+        if not by:
+            raise FormError("Please say who formalised it.")
+        if not covers:
+            raise FormError("Please say in a line or two what the Lean result covers.")
+        added = {"covers": covers, "url": url}
+        if f.get("Declaration names"):
+            added["names"] = re.sub(r"\s+", " ", f["Declaration names"]).strip()
+        added.update({"proved": proved, "by": by, "date": issue["date"]})
+        if note:
+            added["note"] = note
+        added["source"] = issue["url"]
+        items.append(added)
+    elif not completes:
+        raise FormError("Please give a link to the Lean code, or tick the box if this completes the formalisation.")
+    if completes:
+        if not any(it.get("proved") for it in items) and not meta.get("status", {}).get("lean_proof"):
+            raise FormError("A formalisation can only be complete once at least one Lean result is proved.")
+        lean["complete"] = True
+        notes.append(f"The submitter marks the formalisation of {rid} as **complete**. "
+                     "Moderator: check that the Lean results cover the whole statement on the page before merging.")
+    lean["items"] = items
+    meta["lean"] = {"complete": bool(lean.get("complete")), "items": items}
     write_result(p, meta, body)
-    return f"{rid}: {which.lower()} ({entry['by']})", f"Records on **{rid}**: {which}, by {entry['by']}."
+    parts = []
+    if added:
+        parts.append(("a proved Lean result" if proved else "a Lean statement") + f" by {by}")
+    if completes:
+        parts.append("marks the formalisation complete")
+    title = f"{rid}: Lean, " + " and ".join(parts)
+    return title, f"Records on **{rid}**: " + "; ".join(parts) + "."
 
 
 HANDLERS = {

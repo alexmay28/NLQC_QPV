@@ -36,9 +36,15 @@ tags: [f-route, nlqc]   # topics from tags.yaml: key, label or alias; capitals d
 papers: [bluhm2022]     # keys from papers.yaml: the papers that establish it (for an open question: that settle it)
 related: [asadi2024]    # optional: key follow-ups, partial progress, papers that raise the question
 added: 2026-12-11
-status:
-  lean_statement: {by: "Name", date: 2026-12-11, url: "link to the Lean declaration"}
-  lean_proof: null
+lean:                   # optional: Lean formalisations
+  complete: false       # true once the result as stated on this page is formalised and proved
+  items:
+    - covers: "One or two lines on what this Lean result covers."
+      url: "link to the Lean declaration"
+      names: "theorem_name"   # optional
+      proved: true            # false for a statement without proof
+      by: "Name"
+      date: 2026-12-11
 expositions:
   - {title: "Lecture notes", authors: "A. Person", url: "https://…", date: 2026-12-01}
 ---

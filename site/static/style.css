@@ -40,7 +40,7 @@ nav .n{color:var(--grey);font-variant-numeric:tabular-nums}
 .search{flex:1 1 280px}
 input[type=search],select{width:100%;font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border:2px solid var(--ink);border-radius:0;background:var(--bg);color:var(--ink)}
 .sel{flex:0 1 260px}
-.chips{display:flex;gap:8px;padding-bottom:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:4px}
 .chip{flex:none;font:inherit;font-size:14px;min-height:44px;padding:6px 14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;border-radius:22px}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .count{color:var(--grey);font-size:14px;margin:14px 0 0}
@@ -71,6 +71,7 @@ input[type=search],select{width:100%;font:inherit;font-size:16px;min-height:44px
 .marks li{display:flex;align-items:center;gap:5px}
 .marks .box{width:12px;height:12px;border:2px solid var(--ink)}
 .marks .on .box{background:var(--ink)}
+.marks .half .box{background:linear-gradient(to right,var(--ink) 50%,transparent 50%)}
 .marks .off{color:var(--grey)}.marks .off .box{border-color:var(--line)}
 .working{margin:8px 0 0;font-size:14px;font-weight:600;color:var(--redink);display:flex;align-items:center;gap:8px}
 .dot{width:10px;height:10px;border-radius:50%;background:var(--red)}
