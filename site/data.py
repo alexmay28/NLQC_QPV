@@ -202,6 +202,8 @@ def check(data):
                 errs.append(f"{where}: missing '{f}'")
         if p.get("url") and not str(p["url"]).startswith(("http://", "https://")):
             errs.append(f"{where}: url should start with https://")
+        if p.get("eprint") and not re.fullmatch(r"\d{4}/\d{1,5}", str(p["eprint"])):
+            errs.append(f"{where}: eprint should look like 2014/118 (IACR Cryptology ePrint Archive)")
         for t in p.get("tags", []):
             if t not in tags:
                 errs.append(f"{where}: unknown tag '{t}' (add it to tags.yaml)")

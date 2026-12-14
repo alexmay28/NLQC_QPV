@@ -26,6 +26,7 @@ chandran2009:
   year: 2009
   url: https://doi.org/10.1007/978-3-642-03356-8_23
   doi: 10.1007/978-3-642-03356-8_23
+  eprint: 2009/364
   tags:
   - classical-impossibility
   summary: Establishes classical impossibility of position-based cryptography in the vanilla model. Explores
@@ -189,6 +190,7 @@ unruh2014:
   year: 2014
   url: https://doi.org/10.1007/978-3-662-44381-1_1
   doi: 10.1007/978-3-662-44381-1_1
+  eprint: 2014/118
   tags:
   - f-measure
   - beyond-universal-attacks
@@ -693,6 +695,7 @@ escola-farras2025:
   year: 2025
   url: https://doi.org/10.22331/q-2025-04-18-1712
   doi: 10.22331/q-2025-04-18-1712
+  arxiv: '2405.13717'
   tags:
   - bb84-qpv
   summary: Improved analyis of the BB84 protocol under loss compared to "Single-qubit loss-tolerant quantum
@@ -707,6 +710,7 @@ escola-farras2025b:
   year: 2025
   url: https://doi.org/10.4230/LIPIcs.TQC.2025.2
   doi: 10.4230/LIPIcs.TQC.2025.2
+  arxiv: '2410.22157'
   tags:
   - f-route
   summary: Proves security of the $f$-route protocol in the random oracle model by analyzing a quantum
@@ -968,6 +972,7 @@ fan-yuan2026:
   year: 2026
   url: https://doi.org/10.1038/s41567-026-03439-5
   doi: 10.1038/s41567-026-03439-5
+  arxiv: '2602.01787'
   tags:
   - experiments
   summary: Experimental implementation of the $f$-measure protocol using phase-randomized weak coherent

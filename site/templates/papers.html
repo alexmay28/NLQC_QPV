@@ -17,7 +17,7 @@
       {% for p in ps %}
         <li class="paper" id="{{ p.key }}">
           <p class="pt"><a href="{{ p.url }}">{{ p.title }}</a></p>
-          <p class="muted small">{{ p.authors | join(', ') }}{% if p.arxiv %} · arXiv:{{ p.arxiv }}{% endif %}</p>
+          <p class="muted small">{{ p.authors | join(', ') }}{% if p.arxiv %} · <a href="https://arxiv.org/abs/{{ p.arxiv }}">arXiv:{{ p.arxiv }}</a>{% endif %}{% if p.eprint %} · <a href="https://eprint.iacr.org/{{ p.eprint }}">ePrint {{ p.eprint }}</a>{% endif %}</p>
           <div class="small">{{ p.summary_html }}</div>
           <p class="meta">{% for t in p.tags or [] %}<span class="tag">{{ tags.get(t, t) }}</span>{% endfor %}
             {% for rid in p.cited_by %}<a class="pill r" href="results/{{ rid }}.html">{{ rid }}</a>{% endfor %}</p>
