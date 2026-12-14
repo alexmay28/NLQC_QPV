@@ -1,5 +1,5 @@
 name: Record a Lean formalisation
-description: The exact Lean declaration (e.g. a GitHub link to the line), or the Prove2Me mission or theorem page, so others can check the statement matches.
+description: A Lean result covering all or part of an entry, or a note that its formalisation is now complete.
 title: "Lean: "
 labels: ["submission", "submission:status"]
 body:
@@ -10,31 +10,41 @@ body:
       placeholder: R-003
     validations:
       required: true
-  - type: dropdown
-    id: check
+  - type: input
+    id: url
     attributes:
-      label: What was formalised?
+      label: Link
+      description: The Lean declaration, ideally a permalink to the line (or a Prove2Me theorem page). Leave empty only if you are just marking the formalisation complete.
+  - type: input
+    id: names
+    attributes:
+      label: Declaration names
+      description: Optional. The Lean names, e.g. splitSuccess_le, splitSuccess_attained.
+  - type: textarea
+    id: covers
+    attributes:
+      label: What it covers
+      description: One or two lines on which part of the entry's statement this formalises, and any difference from it.
+  - type: dropdown
+    id: proved
+    attributes:
+      label: Proved?
       options:
-        - "Lean: statement formalised"
-        - "Lean: proof formalised"
-    validations:
-      required: true
+        - "Proved (no sorry)"
+        - "Statement only"
   - type: input
     id: by
     attributes:
       label: Formalised by
       description: Name(s) as they should appear on the site.
-    validations:
-      required: true
-  - type: input
-    id: url
+  - type: checkboxes
+    id: complete
     attributes:
-      label: Link
-      description: The exact Lean declaration (e.g. a GitHub link to the line), so others can check the statement matches.
-    validations:
-      required: true
+      label: Complete?
+      options:
+        - label: With this, the result as stated on its page is fully formalised and proved. (A moderator checks this before it appears on the site.)
   - type: textarea
     id: note
     attributes:
       label: Note
-      description: Optional. Library used (e.g. Physlib's QuantumInfo), anything left as sorry, differences from the informal statement.
+      description: Optional. Library used, review status, anything that differs from the paper.
