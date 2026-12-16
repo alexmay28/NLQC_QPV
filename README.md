@@ -71,8 +71,6 @@ Leave out `--demo` to build only the real data (what the live site shows).
   request then conflicts, rename its file and `id:` to the next number before merging.
 - The ten results created during the import were drafted by an AI (Claude) from the awesome list's
   one-line summaries. Moderators should read them against the papers and correct them as needed.
-- The `examples/` folder holds demo-only data (R-900 and sample notices). It is never on the live
-  site; delete it once people know how the site works.
 
 ## Credits and licence
 
