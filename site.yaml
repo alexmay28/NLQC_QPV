@@ -13,6 +13,11 @@ moderators:
     email: "alexmay28@gmail.com"   # optional
     github: ""          # optional, GitHub username without @
     url: ""             # optional, personal web page
+  - name: "Andreas Bluhm"    # full name
+    affiliation: "Univ. Grenoble Alpes, CNRS, Grenoble INP, LIG"   # optional
+    email: "andreas.bluhm@univ-grenoble-alpes.fr"   # optional
+    github: ""          # optional, GitHub username without @
+    url: "https://andreasbluhm.eu/"             # optional, personal web page
   # Copy the block above for each further moderator.
 # Optional extra line under the moderator list, e.g. a shared mailing address.
 contact_note: "For anything about a specific entry, you can also open an issue on GitHub."
